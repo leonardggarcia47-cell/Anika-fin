@@ -1,0 +1,6 @@
+{
+  "name": "Anika Inc",
+  "description": "Unified financial technology, multi-entity banking, commerce, capital, IP collateral, Base blockchain tokenization, and accounting operating system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
