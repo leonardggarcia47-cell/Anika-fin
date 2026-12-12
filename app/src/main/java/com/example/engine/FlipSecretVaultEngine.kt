@@ -110,7 +110,7 @@ class FlipSecretVaultEngine(
     }
 
     /**
-     * Flips between Sovereign Mode (full real asset balances) and Decoy Mode (benign guest view).
+     * Flips between Primary Vault Mode (full real asset balances) and Decoy Mode (benign guest view).
      */
     suspend fun toggleDecoyMode(): Boolean = withContext(Dispatchers.IO) {
         isDecoyActive = !isDecoyActive
@@ -119,7 +119,7 @@ class FlipSecretVaultEngine(
             id = "LOG_DURESS_" + UUID.randomUUID().toString().take(8).uppercase(),
             agentName = "ANIKA_FLIP_SECRET_VAULT",
             operationType = "DURESS_DECOY_FLIP",
-            summary = if (isDecoyActive) "Decoy Guest Flip Activated: High-value vaults obfuscated." else "Sovereign Vault Mode Restored.",
+            summary = if (isDecoyActive) "Decoy Guest Flip Activated: High-value vaults obfuscated." else "Primary Vault Mode Restored.",
             decision = "APPROVED",
             confidenceScore = 1.0f,
             authorizedBy = "FOUNDER_LEONARD_GARCIA"

@@ -14,6 +14,7 @@ import com.example.data.model.CommerceSubscription
 import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
+import com.example.data.model.NexusCapitalizationEntryEntity
 import com.example.data.model.UccFilingRecord
 import com.example.data.model.UccVerificationAdapterEntity
 import com.example.data.model.UccVerificationLogEntity
@@ -22,6 +23,7 @@ import com.example.data.model.UniversalTransaction
 import com.example.data.repository.FinOsRepository
 import com.example.engine.DoubleEntryAccountingEngine
 import com.example.engine.MetaMuseOrchestrator
+import com.example.engine.NexusUccDossierEngine
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -38,6 +40,7 @@ enum class FinOsNavSection(val title: String, val badge: String = "") {
     BLOCKCHAIN("Base Blockchain & \$ANIKA"),
     COLLATERAL_UCC("IP Collateral Vault"),
     UCC_FILINGS("UCC Management"),
+    STATE_ADAPTERS("State Adapters"),
     ACCOUNTING("Double-Entry Ledger"),
     META_MUSE("META MUSE AI Ops"),
     TRADING("Agentic Trading Desk"),
@@ -85,6 +88,7 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
     val pendingWriteGate: StateFlow<UccWriteGateRequest?> = _pendingWriteGate.asStateFlow()
 
     private var pendingNewUcc1Args: Triple<IpCollateralAsset, String, String>? = null
+    private var pendingWebhookDispatchArgs: Pair<String, NexusCapitalizationEntryEntity>? = null
 
     // Data streams
     val entities: StateFlow<List<BusinessEntity>> = repository.allEntities.stateIn(
@@ -136,6 +140,10 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
     )
 
     val uccVerificationLogs: StateFlow<List<UccVerificationLogEntity>> = repository.allUccVerificationLogs.stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList()
+    )
+
+    val nexusEntries: StateFlow<List<NexusCapitalizationEntryEntity>> = repository.allNexusEntries.stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList()
     )
 
@@ -340,9 +348,30 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
+    fun requestWriteGateWebhookDispatch(targetUrl: String, entry: NexusCapitalizationEntryEntity) {
+        pendingNewUcc1Args = null
+        pendingWebhookDispatchArgs = Pair(targetUrl, entry)
+        _pendingWriteGate.value = UccWriteGateRequest(
+            requestId = "WG_${System.currentTimeMillis()}",
+            actionLabel = "Dispatch Signed Partner Dossier Webhook (HMAC-SHA256)",
+            actionType = "DISPATCH_NEXUS_WEBHOOK",
+            filingId = entry.eventId,
+            filingNumber = entry.filingNumber,
+            jurisdictionCode = entry.stateCode,
+            debtorName = entry.debtorLegalName,
+            collateralAssetId = entry.assetId,
+            collateralTitle = entry.collateralDescription.take(64),
+            statutoryFeeCents = 0L,
+            targetChainId = _selectedBaseChainId.value,
+            targetContract = "POST /api/v1/nexus/ucc-ingest -> $targetUrl",
+            amendmentSummary = "X-Muse-Signature (HMAC-SHA256) • ${entry.canonicalKeccak256.take(18)}..."
+        )
+    }
+
     fun dismissWriteGateRequest() {
         _pendingWriteGate.value = null
         pendingNewUcc1Args = null
+        pendingWebhookDispatchArgs = null
         _statusMessage.value = "Write-Gate request cancelled. Read-only state preserved."
     }
 
@@ -389,6 +418,17 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
                     if (filing != null) {
                         val res = repository.fileUcc3Termination(filing)
                         repository.recordFounderMfaAuthorization("UCC-3 Termination", req.statutoryFeeCents)
+                        _statusMessage.value = res.message
+                    }
+                }
+                "DISPATCH_NEXUS_WEBHOOK" -> {
+                    val args = pendingWebhookDispatchArgs
+                    pendingWebhookDispatchArgs = null
+                    if (args != null) {
+                        _isVerifyingUcc.value = true
+                        val res = repository.dispatchSignedDossierWebhook(args.first, args.second)
+                        _isVerifyingUcc.value = false
+                        repository.recordFounderMfaAuthorization("Nexus Dossier Webhook Dispatch", 0L)
                         _statusMessage.value = res.message
                     }
                 }
@@ -444,6 +484,85 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.updateUccSevenStateField(filing, fieldKey, newValue)
             _statusMessage.value = "Updated $fieldKey -> $newValue on ${filing.filingNumber}."
+        }
+    }
+
+    fun saveAdapterEndpointConfig(
+        adapterId: String,
+        endpointUrl: String,
+        environmentMode: String,
+        webhookIngressUrl: String,
+        timeoutSeconds: Int,
+        tlsStrictMode: Boolean,
+        statutoryFeeCents: Long,
+        isEnabled: Boolean
+    ) {
+        viewModelScope.launch {
+            _isVerifyingUcc.value = true
+            val res = repository.updateAdapterEndpointConfig(
+                adapterId = adapterId,
+                endpointUrl = endpointUrl,
+                environmentMode = environmentMode,
+                webhookIngressUrl = webhookIngressUrl,
+                timeoutSeconds = timeoutSeconds,
+                tlsStrictMode = tlsStrictMode,
+                statutoryFeeCents = statutoryFeeCents,
+                isEnabled = isEnabled
+            )
+            _isVerifyingUcc.value = false
+            _statusMessage.value = res.message
+        }
+    }
+
+    fun addCustomStateAdapter(
+        displayName: String,
+        adapterCategory: String,
+        jurisdictionCode: String,
+        protocolType: String,
+        endpointUrl: String,
+        authScheme: String,
+        environmentMode: String,
+        statutoryFeeCents: Long
+    ) {
+        viewModelScope.launch {
+            _isVerifyingUcc.value = true
+            val res = repository.addCustomStateAdapter(
+                displayName = displayName,
+                adapterCategory = adapterCategory,
+                jurisdictionCode = jurisdictionCode,
+                protocolType = protocolType,
+                endpointUrl = endpointUrl,
+                authScheme = authScheme,
+                environmentMode = environmentMode,
+                statutoryFeeCents = statutoryFeeCents
+            )
+            _isVerifyingUcc.value = false
+            _statusMessage.value = res.message
+        }
+    }
+
+    fun toggleAdapterEnabled(adapter: UccVerificationAdapterEntity) {
+        viewModelScope.launch {
+            val res = repository.toggleAdapterEnabled(adapter)
+            _statusMessage.value = res.message
+        }
+    }
+
+    fun ingestCanonicalUccEvent(input: NexusUccDossierEngine.UccVerifiedEventInput) {
+        viewModelScope.launch {
+            _isVerifyingUcc.value = true
+            val res = repository.ingestCanonicalUccEvent(input)
+            _isVerifyingUcc.value = false
+            _statusMessage.value = res.message
+        }
+    }
+
+    fun verifyBaseReceiptForNexusEntry(entry: NexusCapitalizationEntryEntity, txHash: String) {
+        viewModelScope.launch {
+            _isVerifyingUcc.value = true
+            val res = repository.verifyBaseReceiptForNexusEntry(entry, txHash)
+            _isVerifyingUcc.value = false
+            _statusMessage.value = res.message
         }
     }
 
@@ -541,7 +660,7 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
             val decoy = repository.toggleDecoyMode()
             _isDecoyMode.value = decoy
             _vaultShardState.value = repository.getVaultShardState()
-            _statusMessage.value = if (decoy) "Decoy Mode Active: High-net-worth vaults obfuscated." else "Sovereign Mode Restored: Full vault access unlocked."
+            _statusMessage.value = if (decoy) "Decoy Mode Active: High-net-worth vaults obfuscated." else "Standard Vault Mode Restored: Full vault access unlocked."
         }
     }
 

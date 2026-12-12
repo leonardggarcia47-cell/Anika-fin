@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Paid
 import androidx.compose.material.icons.filled.Psychology
@@ -70,6 +71,7 @@ import com.example.ui.screens.ExecutiveDashboardScreen
 import com.example.ui.screens.IpCollateralUccScreen
 import com.example.ui.screens.MetaMuseOperationsScreen
 import com.example.ui.screens.RealMarketScreen
+import com.example.ui.screens.StateAdapterManagementScreen
 import com.example.ui.screens.UccFilingManagementScreen
 import com.example.ui.screens.UniversalTransactionsScreen
 import com.example.ui.theme.BaseBlue
@@ -103,6 +105,7 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
     val uccFilings by viewModel.uccFilings.collectAsState()
     val uccAdapters by viewModel.uccAdapters.collectAsState()
     val uccVerificationLogs by viewModel.uccVerificationLogs.collectAsState()
+    val nexusEntries by viewModel.nexusEntries.collectAsState()
     val selectedBaseChainId by viewModel.selectedBaseChainId.collectAsState()
     val isVerifyingUcc by viewModel.isVerifyingUcc.collectAsState()
     val pendingWriteGate by viewModel.pendingWriteGate.collectAsState()
@@ -231,6 +234,38 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
                     },
                     onClearAdapterCredentials = { adapterId ->
                         viewModel.clearUccAdapterCredentials(adapterId)
+                    },
+                    onOpenStateAdapterManager = { viewModel.navigateTo(FinOsNavSection.STATE_ADAPTERS) }
+                )
+                FinOsNavSection.STATE_ADAPTERS -> StateAdapterManagementScreen(
+                    uccAdapters = uccAdapters,
+                    nexusEntries = nexusEntries,
+                    selectedBaseChainId = selectedBaseChainId,
+                    isVerifying = isVerifyingUcc,
+                    onSelectBaseChain = { viewModel.setTargetBaseChain(it) },
+                    onCheckAdapterHealth = { adapterId -> viewModel.checkUccAdapterHealth(adapterId) },
+                    onVerifyAllAdaptersOnDemand = { viewModel.verifyAllUccAdaptersOnDemand() },
+                    onSaveEndpointConfig = { id, url, env, webhook, timeout, tls, fee, enabled ->
+                        viewModel.saveAdapterEndpointConfig(id, url, env, webhook, timeout, tls, fee, enabled)
+                    },
+                    onAddCustomAdapter = { name, cat, jCode, proto, url, auth, env, fee ->
+                        viewModel.addCustomStateAdapter(name, cat, jCode, proto, url, auth, env, fee)
+                    },
+                    onToggleAdapterEnabled = { adapter -> viewModel.toggleAdapterEnabled(adapter) },
+                    onBindAdapterCredentials = { adapterId, primaryId, secret ->
+                        viewModel.bindUccAdapterCredentials(adapterId, primaryId, secret)
+                    },
+                    onClearAdapterCredentials = { adapterId ->
+                        viewModel.clearUccAdapterCredentials(adapterId)
+                    },
+                    onIngestCanonicalEvent = { input ->
+                        viewModel.ingestCanonicalUccEvent(input)
+                    },
+                    onVerifyBaseReceiptForEntry = { entry, txHash ->
+                        viewModel.verifyBaseReceiptForNexusEntry(entry, txHash)
+                    },
+                    onRequestWebhookDispatch = { targetUrl, entry ->
+                        viewModel.requestWriteGateWebhookDispatch(targetUrl, entry)
                     }
                 )
                 FinOsNavSection.ACCOUNTING -> DoubleEntryLedgerScreen(
@@ -403,6 +438,7 @@ fun FinOsNavigationRail(
         Pair(FinOsNavSection.BLOCKCHAIN, Icons.Default.Token),
         Pair(FinOsNavSection.COLLATERAL_UCC, Icons.Default.Description),
         Pair(FinOsNavSection.UCC_FILINGS, Icons.Default.Gavel),
+        Pair(FinOsNavSection.STATE_ADAPTERS, Icons.Default.Hub),
         Pair(FinOsNavSection.ACCOUNTING, Icons.Default.MenuBook),
         Pair(FinOsNavSection.META_MUSE, Icons.Default.Psychology),
         Pair(FinOsNavSection.TRADING, Icons.Default.SwapHoriz),

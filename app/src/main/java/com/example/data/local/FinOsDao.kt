@@ -15,6 +15,7 @@ import com.example.data.model.CommerceSubscription
 import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
+import com.example.data.model.NexusCapitalizationEntryEntity
 import com.example.data.model.RealMarketSummary
 import com.example.data.model.StagedOutreachPost
 import com.example.data.model.StoreLicensingTier
@@ -175,11 +176,14 @@ interface FinOsDao {
     @Update
     suspend fun updateUccFiling(record: UccFilingRecord)
 
-    @Query("SELECT * FROM ucc_verification_adapters ORDER BY jurisdictionCode ASC")
+    @Query("SELECT * FROM ucc_verification_adapters ORDER BY adapterCategory ASC, jurisdictionCode ASC")
     fun getAllUccAdapters(): Flow<List<UccVerificationAdapterEntity>>
 
     @Query("SELECT * FROM ucc_verification_adapters WHERE adapterId = :adapterId LIMIT 1")
     suspend fun getUccAdapterById(adapterId: String): UccVerificationAdapterEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUccAdapter(adapter: UccVerificationAdapterEntity)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUccAdapters(adapters: List<UccVerificationAdapterEntity>)
@@ -195,6 +199,19 @@ interface FinOsDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUccVerificationLogs(logs: List<UccVerificationLogEntity>)
+
+    // --- Nexus Capitalization Ledger & Partner Submission Dossiers ---
+    @Query("SELECT * FROM nexus_capitalization_ledger ORDER BY ingestedAt DESC")
+    fun getAllNexusEntries(): Flow<List<NexusCapitalizationEntryEntity>>
+
+    @Query("SELECT * FROM nexus_capitalization_ledger WHERE eventId = :eventId LIMIT 1")
+    suspend fun getNexusEntryByEventId(eventId: String): NexusCapitalizationEntryEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertNexusEntry(entry: NexusCapitalizationEntryEntity)
+
+    @Update
+    suspend fun updateNexusEntry(entry: NexusCapitalizationEntryEntity)
 
     // --- META MUSE Logs ---
     @Query("SELECT * FROM meta_muse_agent_logs ORDER BY timestamp DESC")

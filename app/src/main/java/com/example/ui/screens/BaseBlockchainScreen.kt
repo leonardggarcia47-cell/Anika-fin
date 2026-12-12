@@ -180,7 +180,7 @@ fun BaseBlockchainScreen(
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
-                                if (vaultShardState.isDecoyModeActive) "DECOY MODE (MASKED)" else "SOVEREIGN VAULT",
+                                if (vaultShardState.isDecoyModeActive) "DECOY MODE (MASKED)" else "PRIMARY VAULT",
                                 color = if (vaultShardState.isDecoyModeActive) CrimsonAlert else EmeraldSuccess,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.Bold

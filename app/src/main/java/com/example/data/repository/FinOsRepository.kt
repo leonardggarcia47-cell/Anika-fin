@@ -11,6 +11,7 @@ import com.example.data.model.CommerceSubscription
 import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
+import com.example.data.model.NexusCapitalizationEntryEntity
 import com.example.data.model.UccFilingRecord
 import com.example.data.model.UccVerificationAdapterEntity
 import com.example.data.model.UccVerificationLogEntity
@@ -21,6 +22,7 @@ import com.example.engine.CapitalFinancingEngine
 import com.example.engine.CommerceRevenueEngine
 import com.example.engine.DoubleEntryAccountingEngine
 import com.example.engine.MetaMuseOrchestrator
+import com.example.engine.NexusUccDossierEngine
 import com.example.engine.UccArticle9Engine
 import com.example.engine.UniversalTransactionEngine
 import com.example.ucc.UccCredentialSessionStore
@@ -41,6 +43,7 @@ class FinOsRepository(
     val capitalEngine = CapitalFinancingEngine(dao, transactionEngine)
     val blockchainEngine = BaseBlockchainTokenizationEngine(dao, transactionEngine)
     val uccEngine = UccArticle9Engine(dao, transactionEngine, adapterRegistry)
+    val nexusEngine = NexusUccDossierEngine(dao, adapterRegistry)
     val museOrchestrator = MetaMuseOrchestrator(dao, accountingEngine)
     val flipVaultEngine = com.example.engine.FlipSecretVaultEngine(dao)
     val tradingEngine = com.example.engine.AgenticTradingDeskEngine(dao, transactionEngine)
@@ -59,6 +62,7 @@ class FinOsRepository(
     val allUccFilings: Flow<List<UccFilingRecord>> = dao.getAllUccFilings()
     val allUccAdapters: Flow<List<UccVerificationAdapterEntity>> = dao.getAllUccAdapters()
     val allUccVerificationLogs: Flow<List<UccVerificationLogEntity>> = dao.getAllUccVerificationLogs()
+    val allNexusEntries: Flow<List<NexusCapitalizationEntryEntity>> = dao.getAllNexusEntries()
     val allAgentLogs: Flow<List<MetaMuseAgentLog>> = dao.getAllAgentLogs()
     val realMarketSummary = dao.getRealMarketSummary()
     val allZoraRealTokens = dao.getAllZoraRealTokens()
@@ -167,6 +171,64 @@ class FinOsRepository(
         fieldKey: String,
         newValue: String
     ) = uccEngine.updateSevenStateField(filing, fieldKey, newValue)
+
+    suspend fun updateAdapterEndpointConfig(
+        adapterId: String,
+        endpointUrl: String,
+        environmentMode: String,
+        webhookIngressUrl: String,
+        timeoutSeconds: Int,
+        tlsStrictMode: Boolean,
+        statutoryFeeCents: Long,
+        isEnabled: Boolean
+    ) = uccEngine.updateAdapterEndpointConfig(
+        adapterId = adapterId,
+        endpointUrl = endpointUrl,
+        environmentMode = environmentMode,
+        webhookIngressUrl = webhookIngressUrl,
+        timeoutSeconds = timeoutSeconds,
+        tlsStrictMode = tlsStrictMode,
+        statutoryFeeCents = statutoryFeeCents,
+        isEnabled = isEnabled
+    )
+
+    suspend fun addCustomStateAdapter(
+        displayName: String,
+        adapterCategory: String,
+        jurisdictionCode: String,
+        protocolType: String,
+        endpointUrl: String,
+        authScheme: String,
+        environmentMode: String,
+        statutoryFeeCents: Long
+    ) = uccEngine.addCustomStateAdapter(
+        displayName = displayName,
+        adapterCategory = adapterCategory,
+        jurisdictionCode = jurisdictionCode,
+        protocolType = protocolType,
+        endpointUrl = endpointUrl,
+        authScheme = authScheme,
+        environmentMode = environmentMode,
+        statutoryFeeCents = statutoryFeeCents
+    )
+
+    suspend fun toggleAdapterEnabled(adapter: UccVerificationAdapterEntity) =
+        uccEngine.toggleAdapterEnabled(adapter)
+
+    suspend fun ingestCanonicalUccEvent(
+        input: NexusUccDossierEngine.UccVerifiedEventInput,
+        providedHmacSignature: String? = null
+    ) = nexusEngine.ingestVerifiedUccEvent(input, providedHmacSignature)
+
+    suspend fun verifyBaseReceiptForNexusEntry(
+        entry: NexusCapitalizationEntryEntity,
+        txHash: String
+    ) = nexusEngine.verifyBaseReceiptForEntry(entry, txHash)
+
+    suspend fun dispatchSignedDossierWebhook(
+        targetUrl: String,
+        entry: NexusCapitalizationEntryEntity
+    ) = nexusEngine.dispatchSignedDossierWebhook(targetUrl, entry)
 
     suspend fun runFullSystemAudit(
         entries: List<GeneralLedgerEntry>,

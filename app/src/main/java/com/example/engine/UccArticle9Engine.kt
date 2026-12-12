@@ -4,6 +4,7 @@ import com.example.data.local.FinOsDao
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
 import com.example.data.model.UccFilingRecord
+import com.example.data.model.UccVerificationAdapterEntity
 import com.example.data.model.UccVerificationLogEntity
 import com.example.ucc.UccCredentialSessionStore
 import com.example.ucc.UccVerificationAdapterRegistry
@@ -570,16 +571,23 @@ class UccArticle9Engine(
         }
 
     /**
-     * Runs an on-demand health & capability check on a specific verification adapter.
+     * Runs an on-demand health & capability check on a specific verification adapter,
+     * honoring any custodian-configured endpoint URL, environment mode, or TLS settings.
      */
     suspend fun checkAdapterConnection(adapterId: String): VerificationOperationResult =
         withContext(Dispatchers.IO) {
-            val adapter = adapterRegistry.getAdapterById(adapterId)
-                ?: return@withContext VerificationOperationResult(false, "Unknown adapter: $adapterId")
-            val creds = UccCredentialSessionStore.getCredentials(adapterId)
-            val health = adapter.checkAdapterHealth(creds)
-
             val existing = dao.getUccAdapterById(adapterId)
+            val builtIn = adapterRegistry.getAdapterById(adapterId)
+            if (existing == null && builtIn == null) {
+                return@withContext VerificationOperationResult(false, "Unknown adapter: $adapterId")
+            }
+            val creds = UccCredentialSessionStore.getCredentials(adapterId)
+            val health = if (existing != null) {
+                adapterRegistry.checkHealthForEntity(existing, creds)
+            } else {
+                builtIn!!.checkAdapterHealth(creds)
+            }
+
             if (existing != null) {
                 dao.updateUccAdapter(
                     existing.copy(
@@ -591,12 +599,15 @@ class UccArticle9Engine(
                 )
             }
 
+            val label = existing?.displayName ?: builtIn?.displayName ?: adapterId
+            val jCode = existing?.jurisdictionCode ?: builtIn?.jurisdictionCode ?: adapterId
+
             dao.insertUccVerificationLog(
                 UccVerificationLogEntity(
                     id = "VLOG_" + UUID.randomUUID().toString().take(8).uppercase(),
                     filingNumber = "ADAPTER_HEALTH",
                     adapterId = adapterId,
-                    jurisdictionCode = adapter.jurisdictionCode,
+                    jurisdictionCode = jCode,
                     actionType = "ADAPTER_HEALTH_CHECK",
                     resultStatus = health.status,
                     signatureOrDigest = health.digestOrBlockRef,
@@ -605,11 +616,108 @@ class UccArticle9Engine(
             )
 
             VerificationOperationResult(
-                success = true,
-                message = "${adapter.displayName}: ${health.status} — ${health.diagnosticMessage}",
+                success = health.status != "UNREACHABLE",
+                message = "$label: ${health.status} — ${health.diagnosticMessage}",
                 digest = health.digestOrBlockRef,
                 status = health.status
             )
+        }
+
+    /**
+     * Updates a commercial or government UCC endpoint configuration and re-evaluates its health.
+     */
+    suspend fun updateAdapterEndpointConfig(
+        adapterId: String,
+        endpointUrl: String,
+        environmentMode: String,
+        webhookIngressUrl: String,
+        timeoutSeconds: Int,
+        tlsStrictMode: Boolean,
+        statutoryFeeCents: Long,
+        isEnabled: Boolean
+    ): VerificationOperationResult = withContext(Dispatchers.IO) {
+        val existing = dao.getUccAdapterById(adapterId)
+            ?: return@withContext VerificationOperationResult(false, "Adapter not found: $adapterId")
+        val cleanUrl = endpointUrl.trim()
+        if (cleanUrl.isBlank() || (!cleanUrl.startsWith("https://") && !cleanUrl.startsWith("http://"))) {
+            return@withContext VerificationOperationResult(false, "Endpoint URL must start with https:// or http://")
+        }
+        if (tlsStrictMode && !cleanUrl.startsWith("https://")) {
+            return@withContext VerificationOperationResult(false, "TLS Strict Mode requires an https:// endpoint URL.")
+        }
+
+        val updatedEntity = existing.copy(
+            endpointUrl = cleanUrl,
+            environmentMode = environmentMode,
+            webhookIngressUrl = webhookIngressUrl.trim(),
+            timeoutSeconds = timeoutSeconds.coerceIn(5, 60),
+            tlsStrictMode = tlsStrictMode,
+            statutoryFeeCents = statutoryFeeCents.coerceAtLeast(0L),
+            isEnabled = isEnabled
+        )
+        dao.updateUccAdapter(updatedEntity)
+
+        val digest = "0x" + sha256Hex("$adapterId|$cleanUrl|$environmentMode|$tlsStrictMode").take(24)
+        dao.insertUccVerificationLog(
+            UccVerificationLogEntity(
+                id = "VLOG_" + UUID.randomUUID().toString().take(8).uppercase(),
+                filingNumber = "ENDPOINT_CONFIG",
+                adapterId = adapterId,
+                jurisdictionCode = existing.jurisdictionCode,
+                actionType = "ENDPOINT_CONFIG",
+                resultStatus = "PASSED",
+                signatureOrDigest = digest,
+                details = "Configured ${existing.adapterCategory} endpoint -> $cleanUrl [$environmentMode, ${timeoutSeconds}s, TLS Strict=$tlsStrictMode]."
+            )
+        )
+
+        checkAdapterConnection(adapterId)
+    }
+
+    /**
+     * Registers a new commercial or government UCC filing endpoint in the registry.
+     */
+    suspend fun addCustomStateAdapter(
+        displayName: String,
+        adapterCategory: String,
+        jurisdictionCode: String,
+        protocolType: String,
+        endpointUrl: String,
+        authScheme: String,
+        environmentMode: String,
+        statutoryFeeCents: Long
+    ): VerificationOperationResult = withContext(Dispatchers.IO) {
+        val cleanUrl = endpointUrl.trim()
+        if (displayName.isBlank() || jurisdictionCode.isBlank() || !cleanUrl.startsWith("https://")) {
+            return@withContext VerificationOperationResult(false, "Display name, jurisdiction code, and https:// endpoint URL are required.")
+        }
+        val cleanJurisdiction = jurisdictionCode.trim().uppercase().replace(" ", "_")
+        val adapterId = "${cleanJurisdiction}_${UUID.randomUUID().toString().take(4).uppercase()}"
+        val entity = UccVerificationAdapterEntity(
+            adapterId = adapterId,
+            displayName = displayName.trim(),
+            adapterCategory = adapterCategory.uppercase(),
+            jurisdictionCode = cleanJurisdiction,
+            protocolType = protocolType.trim().uppercase(),
+            endpointUrl = cleanUrl,
+            authScheme = authScheme.trim().uppercase(),
+            credentialStatus = if (authScheme == "READ_ONLY_RPC") "READ_ONLY_ACTIVE" else "CONFIGURATION_REQUIRED",
+            environmentMode = environmentMode.uppercase(),
+            webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+            hmacHeaderName = "X-Muse-Signature",
+            timeoutSeconds = 15,
+            tlsStrictMode = true,
+            isEnabled = true,
+            statutoryFeeCents = statutoryFeeCents.coerceAtLeast(0L)
+        )
+        dao.insertUccAdapter(entity)
+        checkAdapterConnection(adapterId)
+    }
+
+    suspend fun toggleAdapterEnabled(adapter: UccVerificationAdapterEntity): VerificationOperationResult =
+        withContext(Dispatchers.IO) {
+            dao.updateUccAdapter(adapter.copy(isEnabled = !adapter.isEnabled))
+            checkAdapterConnection(adapter.adapterId)
         }
 
     /**

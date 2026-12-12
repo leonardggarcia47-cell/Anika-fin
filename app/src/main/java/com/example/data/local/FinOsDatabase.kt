@@ -15,6 +15,7 @@ import com.example.data.model.CommerceSubscription
 import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
+import com.example.data.model.NexusCapitalizationEntryEntity
 import com.example.data.model.RealMarketSummary
 import com.example.data.model.StagedOutreachPost
 import com.example.data.model.StoreLicensingTier
@@ -43,6 +44,7 @@ import kotlinx.coroutines.launch
         UccFilingRecord::class,
         UccVerificationAdapterEntity::class,
         UccVerificationLogEntity::class,
+        NexusCapitalizationEntryEntity::class,
         MetaMuseAgentLog::class,
         RealMarketSummary::class,
         ZoraRealToken::class,
@@ -50,7 +52,7 @@ import kotlinx.coroutines.launch
         TechIntegrationModule::class,
         StagedOutreachPost::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class FinOsDatabase : RoomDatabase() {
@@ -366,26 +368,38 @@ abstract class FinOsDatabase : RoomDatabase() {
                 UccVerificationAdapterEntity(
                     adapterId = "WA_DOL_UCC_XML",
                     displayName = "WA DOL B2G XML Gateway",
+                    adapterCategory = "GOVERNMENT",
                     jurisdictionCode = "WA_DOL",
                     protocolType = "B2G_XML_HTTPS",
                     endpointUrl = "https://fortress.wa.gov/dol/ucc/b2g",
                     authScheme = "SUBSCRIBER_API_KEY",
                     credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "PRODUCTION",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 15,
+                    tlsStrictMode = true,
                     supportsFilingSubmission = true,
                     supportsDebtorSearch = true,
                     supportsReceiptVerification = true,
                     statutoryFeeCents = 2500L,
                     lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
-                    lastDiagnosticMessage = "B2G XML 2.1 schema validator ready. Bind Subscriber ID & API Key for live state dispatch."
+                    lastDiagnosticMessage = "Washington Department of Licensing B2G XML 2.1 validator ready. Bind Subscriber ID & API Key for live dispatch."
                 ),
                 UccVerificationAdapterEntity(
                     adapterId = "GA_GSCCCA_UCC_API",
                     displayName = "GA GSCCCA SOAP 1.1 Web Service",
+                    adapterCategory = "GOVERNMENT",
                     jurisdictionCode = "GA_GSCCCA",
                     protocolType = "SOAP_1_1_TLS",
                     endpointUrl = "https://search.gsccca.org/ucc/webservice",
                     authScheme = "VENDOR_TOKEN",
                     credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "PRODUCTION",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 20,
+                    tlsStrictMode = true,
                     supportsFilingSubmission = true,
                     supportsDebtorSearch = true,
                     supportsReceiptVerification = true,
@@ -396,11 +410,17 @@ abstract class FinOsDatabase : RoomDatabase() {
                 UccVerificationAdapterEntity(
                     adapterId = "NY_DOS_UCC_XML_2025",
                     displayName = "NY DOS XML 2025 Web Service",
+                    adapterCategory = "GOVERNMENT",
                     jurisdictionCode = "NY_DOS",
                     protocolType = "XML_2025_AUTH",
                     endpointUrl = "https://appext20.dos.ny.gov/ucc_public/ws2025",
                     authScheme = "DRAWDOWN_BASIC_AUTH",
                     credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "PRODUCTION",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 20,
+                    tlsStrictMode = true,
                     supportsFilingSubmission = true,
                     supportsDebtorSearch = false,
                     supportsReceiptVerification = true,
@@ -411,11 +431,17 @@ abstract class FinOsDatabase : RoomDatabase() {
                 UccVerificationAdapterEntity(
                     adapterId = "DE_SOS_UCC_DIRECT",
                     displayName = "DE SOS Division of Corporations",
+                    adapterCategory = "GOVERNMENT",
                     jurisdictionCode = "DE_SOS",
                     protocolType = "SOS_DIRECT_API",
                     endpointUrl = "https://icis.corp.delaware.gov/ucc/api",
                     authScheme = "ENTITY_CERT",
                     credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "PRODUCTION",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 15,
+                    tlsStrictMode = true,
                     supportsFilingSubmission = true,
                     supportsDebtorSearch = true,
                     supportsReceiptVerification = true,
@@ -424,22 +450,94 @@ abstract class FinOsDatabase : RoomDatabase() {
                     lastDiagnosticMessage = "UCC § 9-307(e) corporate domicile validator ready. Bind Submitter Account for live dispatch."
                 ),
                 UccVerificationAdapterEntity(
+                    adapterId = "CSC_GLOBAL_UCC",
+                    displayName = "CSC Financial Online Commercial UCC",
+                    adapterCategory = "COMMERCIAL",
+                    jurisdictionCode = "MULTI_STATE_CSC",
+                    protocolType = "REST_JSON_TLS",
+                    endpointUrl = "https://api.cscglobal.com/ucc/v2/filings",
+                    authScheme = "OAUTH2_CLIENT_CREDENTIALS",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "SANDBOX",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 15,
+                    tlsStrictMode = true,
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = true,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 3000L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "Commercial multi-jurisdiction UCC-1/UCC-3 API. Bind OAuth2 Client ID & Secret for live dispatch."
+                ),
+                UccVerificationAdapterEntity(
+                    adapterId = "CT_CORP_WK_UCC",
+                    displayName = "Wolters Kluwer CT Lien Solutions",
+                    adapterCategory = "COMMERCIAL",
+                    jurisdictionCode = "MULTI_STATE_CT",
+                    protocolType = "REST_XML_TLS",
+                    endpointUrl = "https://api.liensolutions.com/v1/ucc/dispatch",
+                    authScheme = "API_KEY_MTLS",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "SANDBOX",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 20,
+                    tlsStrictMode = true,
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = true,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 3200L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "Commercial Article 9 & SOS portfolio monitoring hub. Bind Partner API Key for live dispatch."
+                ),
+                UccVerificationAdapterEntity(
+                    adapterId = "ANIKA_NEXUS_INGEST",
+                    displayName = "Meta Muse UCC Connect -> Nexus Bridge",
+                    adapterCategory = "COMMERCIAL",
+                    jurisdictionCode = "WA_NEXUS",
+                    protocolType = "WEBHOOK_HMAC_SHA256",
+                    endpointUrl = "https://nexus.anika.internal/api/v1/nexus/ucc-ingest",
+                    authScheme = "HMAC_SHA256_SECRET",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    environmentMode = "PRODUCTION",
+                    webhookIngressUrl = "POST /api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 10,
+                    tlsStrictMode = true,
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = false,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 0L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "Event-driven HMAC-SHA256 webhook bridge (ucc.filing.verified). Bind HMAC signing secret in session memory."
+                ),
+                UccVerificationAdapterEntity(
                     adapterId = "BASE_RWA_VERIFIER",
                     displayName = "Base L2 AnikaRWAVerifier (Read-Only RPC)",
+                    adapterCategory = "ONCHAIN_ANCHOR",
                     jurisdictionCode = "BASE_8453",
                     protocolType = "JSON_RPC_READONLY",
                     endpointUrl = "https://mainnet.base.org",
                     authScheme = "READ_ONLY_RPC",
                     credentialStatus = "READ_ONLY_ACTIVE",
+                    environmentMode = "PRODUCTION",
+                    webhookIngressUrl = "/api/v1/nexus/ucc-ingest",
+                    hmacHeaderName = "X-Muse-Signature",
+                    timeoutSeconds = 10,
+                    tlsStrictMode = true,
                     supportsFilingSubmission = false,
                     supportsDebtorSearch = false,
                     supportsReceiptVerification = true,
                     statutoryFeeCents = 0L,
                     lastHealthStatus = "RPC_ONLINE",
-                    lastDiagnosticMessage = "Read-Only RPC (eth_blockNumber / eth_getBalance) bound to leonardg.base.eth. Write Gate enforced."
+                    lastDiagnosticMessage = "Read-Only RPC (eth_blockNumber / eth_getBalance / eth_getTransactionReceipt) bound to leonardg.base.eth. Write Gate enforced."
                 )
             )
             dao.insertUccAdapters(adapters)
+
+            val seedDossier = com.example.engine.NexusUccDossierEngine.buildCanonicalSeedEntry(now)
+            dao.insertNexusEntry(seedDossier)
 
             val initialVerificationLogs = listOf(
                 UccVerificationLogEntity(
@@ -455,14 +553,14 @@ abstract class FinOsDatabase : RoomDatabase() {
                 ),
                 UccVerificationLogEntity(
                     id = "VLOG_SEED_002",
-                    filingNumber = "GA_GSCCCA-2026-441082",
-                    adapterId = "GA_GSCCCA_UCC_API",
-                    jurisdictionCode = "GA_GSCCCA",
-                    actionType = "STATE_TRANSITION",
-                    resultStatus = "PASSED",
-                    signatureOrDigest = "0x9182ab44cd71ef092211aa33bb44cc55",
-                    details = "GSCCCA SOAP 1.1 schema validated ($25.00 statutory fee). Staged for Write-Gate recording approval.",
-                    timestamp = now - 7200_000L
+                    filingNumber = "2026-345-8812-4",
+                    adapterId = "ANIKA_NEXUS_INGEST",
+                    jurisdictionCode = "WA_NEXUS",
+                    actionType = "NEXUS_INGEST",
+                    resultStatus = "VERIFIED",
+                    signatureOrDigest = seedDossier.canonicalKeccak256,
+                    details = "Ingested ucc.filing.verified (evt_ucc_20261211_98338) for ANIKA-IP-0001 ($100,000,000.00) -> Partner Dossier compiled.",
+                    timestamp = now - 5400_000L
                 )
             )
             dao.insertUccVerificationLogs(initialVerificationLogs)

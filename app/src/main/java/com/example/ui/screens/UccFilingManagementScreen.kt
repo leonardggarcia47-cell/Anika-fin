@@ -94,7 +94,8 @@ fun UccFilingManagementScreen(
     onCheckAdapterHealth: (String) -> Unit,
     onVerifyAllAdaptersOnDemand: () -> Unit,
     onBindAdapterCredentials: (adapterId: String, primaryId: String, secretToken: String) -> Unit,
-    onClearAdapterCredentials: (adapterId: String) -> Unit
+    onClearAdapterCredentials: (adapterId: String) -> Unit,
+    onOpenStateAdapterManager: () -> Unit = {}
 ) {
     var selectedSubTab by remember { mutableIntStateOf(0) }
     var selectedJurisdictionFilter by remember { mutableStateOf("ALL") }
@@ -399,17 +400,25 @@ fun UccFilingManagementScreen(
                             .fillMaxWidth()
                             .border(1.dp, BorderSubtle, RoundedCornerShape(10.dp))
                     ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = BaseBlue, modifier = Modifier.size(20.dp))
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                "Adapters default to Read-Only / Schema Validation until session credentials are bound. Strictly event-driven on user tap.",
-                                color = TextSecondary,
-                                fontSize = 11.sp
-                            )
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Default.VerifiedUser, contentDescription = null, tint = BaseBlue, modifier = Modifier.size(20.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    "Adapters default to Read-Only / Schema Validation until session credentials are bound. Strictly event-driven on user tap.",
+                                    color = TextSecondary,
+                                    fontSize = 11.sp
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(8.dp))
+                            OutlinedButton(
+                                onClick = onOpenStateAdapterManager,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("ucc_open_state_adapter_manager_button")
+                            ) {
+                                Text("Configure Commercial & Gov Endpoints / Nexus Dossier", color = FinOsGold, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            }
                         }
                     }
                 }
