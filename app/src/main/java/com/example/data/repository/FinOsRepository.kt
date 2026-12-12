@@ -35,6 +35,7 @@ class FinOsRepository(
     val uccEngine = UccArticle9Engine(dao, transactionEngine)
     val museOrchestrator = MetaMuseOrchestrator(dao, accountingEngine)
     val flipVaultEngine = com.example.engine.FlipSecretVaultEngine(dao)
+    val tradingEngine = com.example.engine.AgenticTradingDeskEngine(dao, transactionEngine)
 
     // Flow Accessors
     val allEntities: Flow<List<BusinessEntity>> = dao.getAllEntities()
@@ -118,4 +119,12 @@ class FinOsRepository(
     fun isDecoyMode() = flipVaultEngine.isDecoyMode()
 
     fun getVaultShardState() = flipVaultEngine.getCurrentVaultState()
+
+    suspend fun executeTrade(
+        tokenSymbol: String,
+        side: String,
+        amountUsdCents: Long,
+        orderType: String,
+        mevProtection: Boolean
+    ) = tradingEngine.executeTrade(tokenSymbol, side, amountUsdCents, orderType, mevProtection)
 }

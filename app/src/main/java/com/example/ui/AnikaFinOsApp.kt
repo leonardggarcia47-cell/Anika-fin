@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.Paid
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.SyncAlt
 import androidx.compose.material.icons.filled.Token
 import androidx.compose.material3.Card
@@ -100,6 +101,7 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
     val vaultShardState by viewModel.vaultShardState.collectAsState()
     val stealthAddressResult by viewModel.stealthAddressResult.collectAsState()
     val isDecoyMode by viewModel.isDecoyMode.collectAsState()
+    val aiInsightText by viewModel.aiInsightText.collectAsState()
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -197,7 +199,14 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
                 )
                 FinOsNavSection.META_MUSE -> MetaMuseOperationsScreen(
                     agentLogs = agentLogs,
-                    onRunSystemAudit = { viewModel.runSystemAudit() }
+                    aiInsightText = aiInsightText,
+                    onRunSystemAudit = { viewModel.runSystemAudit() },
+                    onQueryAi = { prompt -> viewModel.requestAiInsight(prompt) }
+                )
+                FinOsNavSection.TRADING -> com.example.ui.screens.AgenticTradingScreen(
+                    onExecuteTrade = { token, side, amountCents, type, mev ->
+                        viewModel.executeTrade(token, side, amountCents, type, mev)
+                    }
                 )
                 FinOsNavSection.TRANSACTIONS -> UniversalTransactionsScreen(
                     transactions = transactions
@@ -345,6 +354,7 @@ fun FinOsNavigationRail(
         Pair(FinOsNavSection.COLLATERAL_UCC, Icons.Default.Description),
         Pair(FinOsNavSection.ACCOUNTING, Icons.Default.MenuBook),
         Pair(FinOsNavSection.META_MUSE, Icons.Default.Psychology),
+        Pair(FinOsNavSection.TRADING, Icons.Default.SwapHoriz),
         Pair(FinOsNavSection.TRANSACTIONS, Icons.Default.SyncAlt)
     )
 

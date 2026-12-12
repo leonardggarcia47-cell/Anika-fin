@@ -35,6 +35,7 @@ enum class FinOsNavSection(val title: String, val badge: String = "") {
     COLLATERAL_UCC("IP Collateral & UCC"),
     ACCOUNTING("Double-Entry Ledger"),
     META_MUSE("META MUSE AI Ops"),
+    TRADING("Agentic Trading Desk"),
     TRANSACTIONS("Universal History")
 }
 
@@ -54,6 +55,11 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _founderMfaActive = MutableStateFlow(false)
     val founderMfaActive: StateFlow<Boolean> = _founderMfaActive.asStateFlow()
+
+    private val aiEngine = com.example.engine.FirebaseAiLogicEngine()
+
+    private val _aiInsightText = MutableStateFlow<String?>("META MUSE AI Assistant initialized. Tap below to analyze portfolio risk or generate real-time market insights.")
+    val aiInsightText: StateFlow<String?> = _aiInsightText.asStateFlow()
 
     private val _vaultShardState = MutableStateFlow(repository.getVaultShardState())
     val vaultShardState: StateFlow<com.example.engine.FlipSecretVaultEngine.VaultShardState> = _vaultShardState.asStateFlow()
@@ -265,6 +271,27 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
             _isDecoyMode.value = decoy
             _vaultShardState.value = repository.getVaultShardState()
             _statusMessage.value = if (decoy) "Decoy Mode Active: High-net-worth vaults obfuscated." else "Sovereign Mode Restored: Full vault access unlocked."
+        }
+    }
+
+    fun executeTrade(
+        tokenSymbol: String,
+        side: String,
+        amountUsdCents: Long,
+        orderType: String,
+        mevProtection: Boolean
+    ) {
+        viewModelScope.launch {
+            val result = repository.executeTrade(tokenSymbol, side, amountUsdCents, orderType, mevProtection)
+            _statusMessage.value = result.message
+        }
+    }
+
+    fun requestAiInsight(prompt: String) {
+        viewModelScope.launch {
+            _aiInsightText.value = "META MUSE is analyzing via Gemini API..."
+            val insight = aiEngine.generateFinancialInsight(prompt)
+            _aiInsightText.value = insight
         }
     }
 }
