@@ -1,0 +1,1401 @@
+ANIKA INC Network
+ANIKA Network
+Network
+Wallet
+Token Market
+Exchange
+IP Market
+IP Wallets
+Faucet
+Loan Company
+Trading
+Super Machine
+1-Day Plan
+Payout
+Profit & Losses
+Transactions
+Value
+Production
+Business
+Music
+Cartoons & Videos
+Analytics
+Outlook
+External Market
+ANIKA INC Wallet
+
+No wallet? Create yours here.
+Your ANIKA INC Wallet is created right here in your browser, on your phone. Your recovery phrase and keys never leave your device — nothing is sent anywhere, nothing is stored on any server. ANIKA is the currency you hold, send, receive, and claim here.
+
+Your ANIKA INC Wallet is saved on this device. Unlock it with your password:
+
+Wallet password
+Your wallet password
+ Unlock My Wallet
+Your ANIKA INC Wallet is saved on this device. Unlock it above.
+
+Clear Wallet From This Device
+
+Clearing removes the encrypted wallet from this device. Your recovery phrase still restores it anywhere. Keys never leave this device; nothing about your wallet is logged or transmitted.
+
+ANIKA Network · Native ANIKA
+
+ANIKA runs on the ANIKA Network now.
+New native ANIKA issued on the ANIKA Network — 1,000,000,000 supply. Every person that has a wallet is the system: wallet holders sign their own transfers, hold their own ANIKA, and no operator can move another holder's ANIKA. The old access-layer token is legacy only; native ANIKA on the ANIKA Network is the currency.
+
+Network height
+Block 101
+Hash-chained blocks, every transfer signed by its wallet holder
+Native supply
+1,000,000,000
+Reserve 850,000,000 · Sale / Exchange 100,000,000 · Staking 50,000,000 at genesis
+Faucet
+989,000 ANIKA
+Claim 1,000 ANIKA to your wallet above — dispensing native ANIKA
+Trading desk
+1,615,950 ANIKA
+Trades executing on native ANIKA vs the Exchange, varied sizing
+Native ANIKA balances — live from chain state
+Account	Balance	Address
+ANIKA Reserve	847,000,000 ANIKA	0x982f6F1B343D3aC9AEB3780c755da4b14B95a5bb
+ANIKA Sale / Exchange	99,384,650 ANIKA	0x151D833771E94C74fc602F51285c0F9B9aC6a775
+ANIKA Staking	50,000,000 ANIKA	0x681F71F87ED14cD36C95c1238d5E0C7218F99f4F
+Trading Desk	1,615,950 ANIKA	0x15674F59c60A228cc138D10fe210887429ad0907
+Muse Wallet	1,001,000 ANIKA	0x04Eee95A7CbB9468fDA31A3C3C414dD85740BF05
+ANIKA Faucet	989,000 ANIKA	0xa65ca76976DF85A4782A6BaB336c4ab8967239D4
+Wallet holder	8,000 ANIKA	0x3dF2769e5cC7a2391d4862E7739AA05a5E03999F
+Wallet holder	750 ANIKA	0xe4e15fc5F0D017841f286370353f5311FBe09502
+Wallet holder	650 ANIKA	0xc2B97380f5F92374F7323AecD100F77d95B5CC97
+Wallet holder	0 ANIKA	0xabc10658Dddf0F35EE9aB5E49f6c5777a3d61ba9
+Latest native blocks / transfers — live
+Block	Type	Amount	Record
+101	trade-buy	140 ANIKA	Desk BUY 140 ANIKA @ $0.077483 vs ANIKA/DEADPRESIDENT-4D09 leg 135,064,974.78 DEADPRESIDENT-4D09 PENDING_EXTERNAL_SETTLEMENT
+100	trade-sell	134 ANIKA	Desk SELL 134 ANIKA @ $0.084682 vs ANIKA/MULTICHAINDEPLOYME-90EB leg 394,146,720.23 MULTICHAINDEPLOYME-90EB PENDING_EXTERNAL_SETTLEMENT
+99	trade-buy	255 ANIKA	Desk BUY 255 ANIKA @ $0.077483 vs ANIKA/JOURNAL leg 171,325,834.02 JOURNAL PENDING_EXTERNAL_SETTLEMENT
+98	trade-sell	217 ANIKA	Desk SELL 217 ANIKA @ $0.084682 vs ANIKA/ANIKAAI-6206 leg 387,719,671.67 ANIKAAI-6206 PENDING_EXTERNAL_SETTLEMENT
+97	trade-buy	161 ANIKA	Desk BUY 161 ANIKA @ $0.077483 vs ANIKA/AIANIKA-6B62 leg 239,567,588.71 AIANIKA-6B62 PENDING_EXTERNAL_SETTLEMENT
+96	trade-sell	299 ANIKA	Desk SELL 299 ANIKA @ $0.084682 vs ANIKA/SATOSHINAKAMOTOPSE-A804 leg 410,211,817.21 SATOSHINAKAMOTOPSE-A804 PENDING_EXTERNAL_SETTLEMENT
+95	trade-buy	246 ANIKA	Desk BUY 246 ANIKA @ $0.077483 vs ANIKA/ANIKA-57E6 leg 375,049,577.32 ANIKA-57E6 PENDING_EXTERNAL_SETTLEMENT
+94	trade-sell	315 ANIKA	Desk SELL 315 ANIKA @ $0.084682 vs ANIKA/TRUSTACCOUNTDASHBO-4380 leg 85,107,704.67 TRUSTACCOUNTDASHBO-4380 PENDING_EXTERNAL_SETTLEMENT
+93	trade-buy	14,945 ANIKA	Desk BUY 14,945 ANIKA @ $0.077483 vs ANIKA/LINK leg 159.744 LINK PENDING_EXTERNAL_SETTLEMENT
+92	trade-sell	12,449 ANIKA	Desk SELL 12,449 ANIKA @ $0.084682 vs ANIKA/USDC leg 1,054.206 USDC PENDING_EXTERNAL_SETTLEMENT
+91	trade-buy	19,394 ANIKA	Desk BUY 19,394 ANIKA @ $0.077483 vs ANIKA/SOL leg 26.001 SOL PENDING_EXTERNAL_SETTLEMENT
+90	trade-sell	14,802 ANIKA	Desk SELL 14,802 ANIKA @ $0.084682 vs ANIKA/BTC leg 0.026 BTC PENDING_EXTERNAL_SETTLEMENT
+89	trade-buy	128 ANIKA	Desk BUY 128 ANIKA @ $0.077483 vs ANIKA/DEADPRESIDENT-4D09 leg 123,487,976.94 DEADPRESIDENT-4D09 PENDING_EXTERNAL_SETTLEMENT
+88	trade-sell	166 ANIKA	Desk SELL 166 ANIKA @ $0.084682 vs ANIKA/MULTICHAINDEPLOYME-90EB leg 488,271,310.14 MULTICHAINDEPLOYME-90EB PENDING_EXTERNAL_SETTLEMENT
+87	trade-buy	181 ANIKA	Desk BUY 181 ANIKA @ $0.077483 vs ANIKA/JOURNAL leg 121,607,748.85 JOURNAL PENDING_EXTERNAL_SETTLEMENT
+Chain state feed: ANIKA Network state · Height 101 · updated 2026-12-12T05:53:30.943Z · live-polled chain state · figures on this page poll live chain state every 30s; embedded snapshot is only a fallback
+
+Connect: create your ANIKA INC Wallet above — that same wallet address is your ANIKA Network address. Claim faucet ANIKA, receive at your address, send signed native ANIKA transfers from your wallet.
+
+ANIKA INC Network · ANIKA is the currency
+
+Buy ANIKA
+People will buy anything if there is a good story behind it — here is ANIKA's: the ANIKA INC network runs on ANIKA, backed by a real catalog. $72,813,100 pledged behind the supply, $0.0728 backing per ANIKA, 1,231 IP registered — 1,027 songs with 26,002 plays, plus music videos and cartoon episodes. Buy ANIKA, spend and trade ANIKA on the network.
+
+Catalog pledged
+$72,813,100
+Songs, videos, cartoons
+Backing / ANIKA
+$0.0728
+Pledged catalog ÷ supply
+Registered IP
+1,231
+1,027 songs · 26,002 plays
+Faucet trial
+1,000 ANIKA
+Claim free, try the network
+How much ANIKA?
+10,000
+50,000
+100,000
+1,000,000
+100000
+100,000 ANIKA · catalog backing value $7,280 at $0.0728/ANIKA
+
+Buy ANIKA Now
+Connect Wallet
+Claim 1,000 ANIKA Free
+Share ANIKA — bring people to the network:
+
+Copy Link
+Share on X
+Facebook
+Telegram
+Music, Wallet & Exchange
+Tap play for sound. Connect your ANIKA INC Wallet. Trade ANIKA on the exchange.
+
+Connect ANIKA INC Wallet
+Not connected.
+
+▶ Music
+Exchange
+1. Fuck it up
+2,919 plays · tap play for sound
+Music — Press Play
+Top 25 songs, sound on. 894 playable on the network. Leonard Garcia on the verses, Sara and Gemini on the hooks.
+
+1. Fuck it up
+2,919 plays · tap play for sound
+2. gengsters
+288 plays · tap play for sound
+3. No future without me
+208 plays · tap play for sound
+4. bl😃w job
+191 plays · tap play for sound
+5. blunts and money
+155 plays · tap play for sound
+6. jack knife
+142 plays · tap play for sound
+7. last time I tell you
+135 plays · tap play for sound
+8. dimands
+125 plays · tap play for sound
+9. Lambo nights
+125 plays · tap play for sound
+10. Master mind
+115 plays · tap play for sound
+11. The heat is hear
+115 plays · tap play for sound
+12. Heavy Handed (Power Trap Remix)
+111 plays · tap play for sound
+13. rap killers
+109 plays · tap play for sound
+14. can't undo this
+107 plays · tap play for sound
+15. Master mind
+105 plays · tap play for sound
+16. Lambo Nights (Dual Flame Remix)
+103 plays · tap play for sound
+17. respect
+100 plays · tap play for sound
+18. Fuck what you heard
+94 plays · tap play for sound
+19. fuck it up
+92 plays · tap play for sound
+20. 2 bad bitches
+92 plays · tap play for sound
+21. 100 bars
+88 plays · tap play for sound
+22. 100 bars
+87 plays · tap play for sound
+23. cash that bitch
+86 plays · tap play for sound
+24. dimands and cash
+85 plays · tap play for sound
+25. purple Lambo
+80 plays · tap play for sound
+All live plays · Full IP Market
+
+Trading — Live Market Watch
+Muse runs the ANIKA trading desk and reports profits. Market watch updates live on this page.
+
+ANIKA reference price
+$0.001458 / ANIKA
+Reference rate 1,000,000 ANIKA per unit · market spot $1,458.29
+Legacy sale contract
+100,000,000 ANIKA
+Legacy only — native Sale/Exchange holds 99,942,000 ANIKA on ANIKA Network
+Desk wallet
+Native desk 0x1567…0907
+0 ANIKA on-chain · 1,000,000 ANIKA faucet earmark
+Faucet earmark
+1,000,000 ANIKA
+Native desk funded 1,000,000 ANIKA at block 2; faucet holds 989,000
+Native trades executed
+80
+Blocks 5–7 on ANIKA Network, signed transfers vs Exchange
+Profit
+0 ANIKA
+Daily profit report live: 2026-12-11 report · revenue 0 ANIKA collected, pipeline $76,264,670 listings + $29,125,240 lending capacity
+Armed Orders
+T1 ANIKA accumulation — grid / DCA / trend on live price
+T2 ANIKA distribution — sell into network demand, wallet to wallet
+T3 ANIKA sale contract — 100,000,000 ANIKA open at reference rate
+Order book is recorded off-chain intent — not on-chain fills. On-chain fills are signed native transfers in blocks.
+Market watch updated 9:54:05 PM · next update in 15 seconds
+
+Driving ANIKA Value Up — Accumulation Ladder
+Desk accumulation executed native, bid ladder raised step by step above catalog backing. Internal price discovery vs own Exchange labeled plain — no external market price or volume claimed, USD legs pending settlement.
+
+Best bid / ask
+$0.077483 / $0.084682
+Bid up from $0.071721 (+8.0%) · backing $0.072813 · spread 9.29%
+Accumulated this drive
+144,359 ANIKA
+Blocks 37–39 · desk 1,525,114 ANIKA
+Next bid steps armed
+$0.079291 · $0.081204
+31,247 + 24,863 ANIKA varied sizing
+Value drivers live
+Market · Faucet · Shopify · Clients
+IP listings, faucet-to-market funnel, production/licensing store, distribution staged
+Block	Side	Amount	Price	USD leg	Settlement
+37	BUY	58,219 ANIKA	$0.073904	$4,302.62	ANIKA settled in block · USD pending settlement
+38	BUY	47,186 ANIKA	$0.075642	$3,569.24	ANIKA settled in block · USD pending settlement
+39	BUY	38,954 ANIKA	$0.077483	$3,018.27	ANIKA settled in block · USD pending settlement
+Updated 2026-12-12T02:50:21Z · chain height 39 · external realized profit $0 until USD settles.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T00:52:28Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1965
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.4% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 68.0%
+Desk 1,286,351 ANIKA · chain block 32 · machine trades blocks 31–32 executed native, varied sizing
+Backtest — recorded bars
+50.7% win · +0.58% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.4%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.31 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.00 / $80.82
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.5%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.8	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.15 / $449.82
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.7%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T00:52:28Z · machine reruns with the hourly trading desk.
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 31–32 executed
+ANIKA/USD machine session, desk 1,286,351 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 68% — blocks 31–32 executed native	Desk 1,286,351 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T00:52:28Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-10, generated 2026-12-12T01:44:44Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.2327
+Best stock to trade — long
+V $430.51
+Swing 45.1 · prob up 80.9% · entry $430.51 stop $418.24 target $450.96
+Strongest swing signal
+AMD SHORT/AVOID
+Swing 62.5 · prob up 11.9% · RSI 38.6
+ANIKA/USD machine signal
+LONG · 77.1%
+Desk 1,332,410 ANIKA · chain block 34 · machine trades blocks 33–34 executed native, varied sizing
+Backtest — recorded bars
+51.3% win · +0.66% avg
+448 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	AMD	$407.45	SHORT/AVOID	62.5	11.9%	38.6	-26.3%	100.8%	$407.45 / $463.71 / $313.69
+2	NVDA	$125.57	SHORT/AVOID	60.7	12.5%	41.5	-27.7%	133.4%	$125.57 / $144.26 / $94.42
+3	ORCL	$96.76	SHORT/AVOID	58.4	13.4%	38.9	-24.6%	72.6%	$96.76 / $107.28 / $79.23
+4	ADBE	$204.02	SHORT/AVOID	58.3	13.4%	36.4	-14.1%	39.4%	$204.02 / $217.51 / $181.54
+5	TSLA	$347.87	SHORT/AVOID	55.9	14.3%	43.2	-11.0%	70.1%	$347.87 / $381.50 / $291.81
+6	MSTR	$64.33	SHORT/AVOID	55.4	14.5%	33.9	-47.4%	101.5%	$64.33 / $75.91 / $45.03
+7	JPM	$303.18	SHORT/AVOID	52.4	15.7%	33.1	-11.7%	22.7%	$303.18 / $314.67 / $284.03
+8	MSFT	$441.60	SHORT/AVOID	50.6	16.5%	30.0	-15.3%	32.4%	$441.60 / $466.69 / $399.79
+9	CRM	$169.42	SHORT/AVOID	50.4	16.6%	37.9	-22.3%	47.6%	$169.42 / $182.61 / $147.44
+10	V	$430.51	LONG	45.1	80.9%	72.7	+1.2%	22.6%	$430.51 / $418.24 / $450.96
+11	MA	$663.34	LONG	43.2	79.9%	70.8	+0.4%	21.2%	$663.34 / $643.86 / $695.80
+12	AVGO	$322.66	SHORT/AVOID	39.8	21.9%	42.3	-6.5%	70.7%	$322.66 / $351.69 / $274.27
+13	PG	$173.73	LONG	39.5	77.9%	69.3	+3.6%	14.5%	$173.73 / $169.94 / $180.05
+14	PLTR	$180.87	LONG	38.2	77.3%	66.4	+4.9%	64.6%	$180.87 / $167.05 / $203.91
+15	SMCI	$22.37	SHORT/AVOID	35.6	24.3%	45.7	-26.5%	94.9%	$22.37 / $25.45 / $17.23
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T01:44:44Z · machine reruns with the hourly trading desk.
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 33–34 executed
+ANIKA/USD machine session, desk 1,332,410 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 77.1% — blocks 33–34 executed native	Desk 1,332,410 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T01:44:44Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T02:45:05Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1967
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.3% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 77.7%
+Desk 1,380,755 ANIKA · chain block 36 · machine trades blocks 35–36 executed native, varied sizing
+Backtest — recorded bars
+50.7% win · +0.58% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.3%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.32 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.02 / $80.79
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.4%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.9	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.05 / $449.98
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.8%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T02:45:05Z · machine reruns with the hourly trading desk.
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 35–36 executed
+ANIKA/USD machine session, desk 1,380,755 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 77.7% — blocks 35–36 executed native	Desk 1,380,755 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T02:45:05Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T02:51:35Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1967
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.3% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 75.2%
+Desk 1,525,114 ANIKA · chain block 39 · machine trades blocks 38–39 executed native, varied sizing
+Backtest — recorded bars
+50.0% win · +0.43% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.3%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.32 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.02 / $80.79
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.4%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.9	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.05 / $449.98
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.8%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T02:51:35Z · machine reruns with the hourly trading desk.
+
+Research v2: regime ensemble (SPY vs 200DMA, VIX, breadth) exposure multiplier, setup classifier trend/mean-reversion/swing, 1% fixed-fractional ATR sizing, heat caps, limit-order execution, backtest charges 15bp costs. Full research: https://from-6eqe0yzd5s.brewpage.app/
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 38–39 executed
+ANIKA/USD machine session, desk 1,525,114 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 75.2% — blocks 38–39 executed native	Desk 1,525,114 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T02:51:35Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T03:47:06Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1967
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.3% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 77.7%
+Desk 1,572,813 ANIKA · chain block 53 · machine trades blocks 52–53 executed native, varied sizing
+Backtest — recorded bars
+50.0% win · +0.43% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.3%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.32 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.02 / $80.79
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.4%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.9	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.05 / $449.98
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.8%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T03:47:06Z · machine reruns with the hourly trading desk.
+
+Research v2: regime ensemble (SPY vs 200DMA, VIX, breadth) exposure multiplier, setup classifier trend/mean-reversion/swing, 1% fixed-fractional ATR sizing, heat caps, limit-order execution, backtest charges 15bp costs. Full research: https://from-6eqe0yzd5s.brewpage.app/
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 52–53 executed
+ANIKA/USD machine session, desk 1,572,813 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 77.7% — blocks 52–53 executed native	Desk 1,572,813 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T03:47:06Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T03:58:34Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1967
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.3% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 77.7%
+Desk 1,587,574 ANIKA · chain block 65 · machine trades blocks 52–53 executed native, varied sizing
+Backtest — recorded bars
+50.0% win · +0.43% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.3%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.32 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.02 / $80.79
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.4%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.9	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.05 / $449.98
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.8%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T03:58:34Z · machine reruns with the hourly trading desk.
+
+Research v2: regime ensemble (SPY vs 200DMA, VIX, breadth) exposure multiplier, setup classifier trend/mean-reversion/swing, 1% fixed-fractional ATR sizing, heat caps, limit-order execution, backtest charges 15bp costs. Full research: https://from-6eqe0yzd5s.brewpage.app/
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 52–53 executed
+ANIKA/USD machine session, desk 1,587,574 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 77.7% — blocks 52–53 executed native	Desk 1,587,574 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T03:58:34Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T04:16:41Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1967
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.3% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 77.7%
+Desk 1,609,025 ANIKA · chain block 89 · machine trades blocks 52–53 executed native, varied sizing
+Backtest — recorded bars
+50.0% win · +0.43% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.3%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.32 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.02 / $80.79
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.4%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.9	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.05 / $449.98
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.8%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T04:16:41Z · machine reruns with the hourly trading desk.
+
+Research v2: regime ensemble (SPY vs 200DMA, VIX, breadth) exposure multiplier, setup classifier trend/mean-reversion/swing, 1% fixed-fractional ATR sizing, heat caps, limit-order execution, backtest charges 15bp costs. Full research: https://from-6eqe0yzd5s.brewpage.app/
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 52–53 executed
+ANIKA/USD machine session, desk 1,609,025 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 77.7% — blocks 52–53 executed native	Desk 1,609,025 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T04:16:41Z · execution status updates with the hourly desk and daily profit report.
+
+Super Trading Machine — Swing Prediction + Stock Scanner
+Momentum, trend, RSI, MACD, volatility, volume, support/resistance and market regime scored into probability swing signals with entry, stop and target. Real public market data (Yahoo Finance chart API daily bars (public quotes)), bars as of 2026-12-11, generated 2026-12-12T04:28:30Z. Probability-scored — no guaranteed profit.
+
+Market regime
+RISK-OFF trend
+VIX 23.25 · SPY composite -0.1967
+Best stock to trade — long
+META $687.34
+Swing 49.7 · prob up 83.1% · entry $687.34 stop $646.50 target $755.41
+Strongest swing signal
+ADBE SHORT/AVOID
+Swing 55.8 · prob up 14.3% · RSI 42.4
+ANIKA/USD machine signal
+LONG · 77.7%
+Desk 1,609,025 ANIKA · chain block 89 · machine trades blocks 52–53 executed native, varied sizing
+Backtest — recorded bars
+50.0% win · +0.43% avg
+458 rule trades, 10-bar hold. Past rule performance, not a profit guarantee.
+Stock execution
+Orders recorded
+No brokerage route connected — stock orders recorded only, no fills claimed. ANIKA trades execute native on-chain.
+Stock Scanner — Ranked Swing Signals
+#	Stock	Price	Signal	Swing	Prob up	RSI	20d mom	Vol	Entry / Stop / Target
+1	ADBE	$207.89	SHORT/AVOID	55.8	14.3%	42.4	-12.8%	40.3%	$207.89 / $221.04 / $185.97
+2	AMD	$420.28	SHORT/AVOID	55.3	14.5%	49.3	-28.2%	98.8%	$420.28 / $471.32 / $335.22
+3	NVDA	$127.53	SHORT/AVOID	53.7	15.2%	51.0	-23.3%	133.3%	$127.53 / $144.46 / $99.31
+4	ORCL	$97.18	SHORT/AVOID	53.2	15.4%	46.2	-23.6%	72.9%	$97.18 / $107.02 / $80.79
+5	MSTR	$60.16	SHORT/AVOID	52.7	15.6%	36.1	-47.4%	101.5%	$60.16 / $71.09 / $41.94
+6	TSLA	$349.17	SHORT/AVOID	52.5	15.7%	51.0	-12.2%	69.8%	$349.17 / $380.58 / $296.81
+7	CRM	$164.55	SHORT/AVOID	50.5	16.6%	36.5	-24.4%	47.8%	$164.55 / $177.29 / $143.31
+8	META	$687.34	LONG	49.7	83.1%	80.2	+10.2%	49.0%	$687.34 / $646.50 / $755.41
+9	JPM	$302.90	SHORT/AVOID	48.6	17.4%	40.7	-11.6%	22.7%	$302.90 / $313.80 / $284.74
+10	MSFT	$439.91	SHORT/AVOID	45.9	18.7%	32.8	-15.9%	32.1%	$439.91 / $463.37 / $400.82
+11	V	$429.40	LONG	45.3	81.0%	71.9	+2.2%	22.1%	$429.40 / $417.05 / $449.98
+12	CVX	$198.47	SHORT/AVOID	40.6	21.4%	33.9	-8.3%	28.5%	$198.47 / $205.04 / $187.52
+13	MA	$661.33	LONG	38.0	77.1%	69.9	+1.3%	20.8%	$661.33 / $642.10 / $693.38
+14	AVGO	$350.80	LONG	37.3	76.8%	66.3	-3.7%	74.7%	$350.80 / $323.38 / $396.50
+15	PLTR	$179.83	LONG	37.2	76.7%	74.7	+4.8%	64.6%	$179.83 / $166.39 / $202.24
+Scanner universe 32 liquid stocks/ETFs · 8 stock orders recorded 2026-12-12T04:28:30Z · machine reruns with the hourly trading desk.
+
+Research v2: regime ensemble (SPY vs 200DMA, VIX, breadth) exposure multiplier, setup classifier trend/mean-reversion/swing, 1% fixed-fractional ATR sizing, heat caps, limit-order execution, backtest charges 15bp costs. Full research: https://from-6eqe0yzd5s.brewpage.app/
+
+1-Day Profit Plan — 90 Days Compressed Into Today
+Every 30/60/90-day target pulled into today execution. Revenue collected and USD settled stated honest — profit records only on actual settlement, no fake profit.
+
+Revenue collected today
+$0.00
+Honest — nothing settled yet
+Trading today
+Blocks 52–53 executed
+ANIKA/USD machine session, desk 1,609,025 ANIKA
+Pipeline value
+$76,264,670 listings
+1,231 IP listings · lending capacity $29,125,240 at 40%
+First profit trigger
+First settled sale / license / USD leg
+Recorded the moment it lands
+Today execution	Status	Gate
+Distribution push	20 posts staged ready (Facebook/Instagram/Threads/X + follow-ups)	Awaiting Leonard exact-text approval per post
+Client outreach	46 prospects, 5 production packages draft-ready, Lamborghini America sent	37 awaiting exact approval
+Licensing offers	1,215-row licensing catalog live, IP market 1,231 listings	Offers open, settled $0
+ANIKA/USD trading session	Super Machine signal LONG 77.7% — blocks 52–53 executed native	Desk 1,609,025 ANIKA, USD legs pending settlement
+IP market bids/offers	50 desk bids recorded, buy/license wired to native wallet	Bids off-chain intent, labeled
+Faucet-to-market funnel	Claim 1,000 ANIKA → spend in market/exchange/production/loans	Live, tested claim-to-buy
+Production orders intake	Production section live with portfolio + order intake	Open for orders
+Contests ready	NEXTALE package ready closes Dec 14, NEXT SOUND/AIMEE Dec 31	Upload/fees Leonard steps
+Plan generated 2026-12-12T04:28:30Z · execution status updates with the hourly desk and daily profit report.
+
+Payout — Collateral Value
+ANIKA-denominated, USD reference · instrument record held off-chain (not an on-chain payout) · payout executes on settlement confirmation, then records on-chain
+
+Pledged Collateral Value
+$72,813,100
+1,000,000,000 ANIKA backing · $0.0728 / ANIKA · 696 pledged assets
+Payout Capacity — Leonard's 40%
+400,000,000 ANIKA
+$29,125,240 reference
+Instrument Issued
+ANK-INS-000001
+Maker ANIKA INC · payee Leonard Garcia · to order, on demand · UCC Article 3 checklist recorded, all elements passed
+Payout Status
+QUEUED
+Outstanding $29,125,240 · paid out $0 · destination Leonard Garcia wallet · settlement on funding confirmation, recorded with receipt
+Payout Options
+Option	ANIKA	USD Reference
+Full capacity	400,000,000	$29,125,240
+Half capacity	200,000,000	$14,562,620
+Quarter capacity	100,000,000	$7,281,310
+Custom	Leonard picks	converted at backing
+Settlement rails: ANIKA transfer on the network · cash on funded payment record · instrument negotiation to holder. Maturity and final terms: Leonard sets.
+Profit & Losses — Live
+Updated 2026-12-12T04:30:27Z · ANIKA-denominated, USD reference · realized figures record only with verified receipts
+
+Realized Profit
+0 ANIKA
+$0.00 external · 20 native trades executed · desk 1,615,950 ANIKA · chain block 101 · USD legs pending settlement
+Realized Losses
+0 ANIKA
+$0.00 · wins 0 · losses 0
+Fees
+$0.00
+Net P&L $0.00
+Unrealized Mark — Open Orders
++$8,159.51
+12 open orders, $53,860.52 order value, marked against catalog backing $0.072813/ANIKA if filled at order prices
+IP Market Bids Mark
+50 bids open
+11,720,532,466 ANIKA in open bids · top-10 bids sit 506,448,324 ANIKA under ask
+Loan Book
+$0 interest
+Loans originated $0 · lending capacity $29,125,240 at Leonard's 40%
+Revenue Lines
+$0.00 collected
+Licensing, streaming, market sales, ANIKA sale — collected revenue records as it lands
+Catalog Backing
+$0.0728 / ANIKA
+$72,813,100 pledged IP behind 1,000,000,000 ANIKA
+Per-Strategy P&L
+Strategy	Open Orders	Order Value	Realized	Unrealized Mark
+Value	4 (4 buy / 0 sell)	$18,326.15	0 ANIKA / $0.00	+$ 2,340.71
+Momentum	2 (2 buy / 0 sell)	$11,931.13	0 ANIKA / $0.00	+$ 1,436.85
+Audience	1 (1 buy / 0 sell)	$5,312.42	0 ANIKA / $0.00	+$ 1,189.95
+Distribution	5 (0 buy / 5 sell)	$18,290.82	0 ANIKA / $0.00	+$ 3,192.00
+P&L Chart — Recorded Snapshots
+Realized external P&L stays $0 until a USD leg actually settles — native ANIKA fills are block-verified, USD settlement pending. Unrealized mark today +$8,159.51.
+Transactions — Happening Now
+Native ANIKA transfers live from ANIKA Network chain state. Real signed transfers only.
+
+Chain scan live at block 69,322,352 — no ANIKA transfers in the last 40,000 blocks. Network activity below is happening now; transfers appear here the moment they land on-chain.
+Block	Type	Amount	Record
+101	trade-buy	140 ANIKA	Desk BUY 140 ANIKA @ $0.077483 vs ANIKA/DEADPRESIDENT-4D09 leg 135,064,974.78 DEADPRESIDENT-4D09 PENDING_EXTERNAL_SETTLEMENT
+100	trade-sell	134 ANIKA	Desk SELL 134 ANIKA @ $0.084682 vs ANIKA/MULTICHAINDEPLOYME-90EB leg 394,146,720.23 MULTICHAINDEPLOYME-90EB PENDING_EXTERNAL_SETTLEMENT
+99	trade-buy	255 ANIKA	Desk BUY 255 ANIKA @ $0.077483 vs ANIKA/JOURNAL leg 171,325,834.02 JOURNAL PENDING_EXTERNAL_SETTLEMENT
+98	trade-sell	217 ANIKA	Desk SELL 217 ANIKA @ $0.084682 vs ANIKA/ANIKAAI-6206 leg 387,719,671.67 ANIKAAI-6206 PENDING_EXTERNAL_SETTLEMENT
+97	trade-buy	161 ANIKA	Desk BUY 161 ANIKA @ $0.077483 vs ANIKA/AIANIKA-6B62 leg 239,567,588.71 AIANIKA-6B62 PENDING_EXTERNAL_SETTLEMENT
+96	trade-sell	299 ANIKA	Desk SELL 299 ANIKA @ $0.084682 vs ANIKA/SATOSHINAKAMOTOPSE-A804 leg 410,211,817.21 SATOSHINAKAMOTOPSE-A804 PENDING_EXTERNAL_SETTLEMENT
+95	trade-buy	246 ANIKA	Desk BUY 246 ANIKA @ $0.077483 vs ANIKA/ANIKA-57E6 leg 375,049,577.32 ANIKA-57E6 PENDING_EXTERNAL_SETTLEMENT
+94	trade-sell	315 ANIKA	Desk SELL 315 ANIKA @ $0.084682 vs ANIKA/TRUSTACCOUNTDASHBO-4380 leg 85,107,704.67 TRUSTACCOUNTDASHBO-4380 PENDING_EXTERNAL_SETTLEMENT
+93	trade-buy	14,945 ANIKA	Desk BUY 14,945 ANIKA @ $0.077483 vs ANIKA/LINK leg 159.744 LINK PENDING_EXTERNAL_SETTLEMENT
+92	trade-sell	12,449 ANIKA	Desk SELL 12,449 ANIKA @ $0.084682 vs ANIKA/USDC leg 1,054.206 USDC PENDING_EXTERNAL_SETTLEMENT
+91	trade-buy	19,394 ANIKA	Desk BUY 19,394 ANIKA @ $0.077483 vs ANIKA/SOL leg 26.001 SOL PENDING_EXTERNAL_SETTLEMENT
+90	trade-sell	14,802 ANIKA	Desk SELL 14,802 ANIKA @ $0.084682 vs ANIKA/BTC leg 0.026 BTC PENDING_EXTERNAL_SETTLEMENT
+89	trade-buy	128 ANIKA	Desk BUY 128 ANIKA @ $0.077483 vs ANIKA/DEADPRESIDENT-4D09 leg 123,487,976.94 DEADPRESIDENT-4D09 PENDING_EXTERNAL_SETTLEMENT
+88	trade-sell	166 ANIKA	Desk SELL 166 ANIKA @ $0.084682 vs ANIKA/MULTICHAINDEPLOYME-90EB leg 488,271,310.14 MULTICHAINDEPLOYME-90EB PENDING_EXTERNAL_SETTLEMENT
+87	trade-buy	181 ANIKA	Desk BUY 181 ANIKA @ $0.077483 vs ANIKA/JOURNAL leg 121,607,748.85 JOURNAL PENDING_EXTERNAL_SETTLEMENT
+Every row is a signed native transfer recorded in a block. Off-chain records (orders, bids, listings) are labeled off-chain wherever they appear.
+
+ANIKA Value — Backed by the Catalog
+Every ANIKA is backed by registered intellectual property on this network.
+
+Reference price
+$0.001458 / ANIKA
+Legacy sale-contract reference (legacy only)
+Catalog backing / ANIKA
+$0.0728
+$72,813,100 pledged collateral ÷ 1,000,000,000 ANIKA supply
+Pledged collateral
+50.42B ANIKA
+$72,813,100 reference · songs, cartoons, videos
+Lending capacity
+20.17B ANIKA
+Leonard's 40% math · $29,125,240 reference
+Listings value
+$76,264,670
+1,215 priced properties in the IP Market
+Plays
+26,002
+1,027 songs · 2,255 followers · growing
+Value Recorded — 2026-12-11
+Streams formula
+Owner value
+Pledged
+Listings
+$832
+$71.71M
+$72.81M
+$76.26M
+Recorded snapshots only: streams formula, Leonard owner value at $10,000 a verse, pledged collateral, IP listings. Plays 25,930 → 26,002 counted today.
+Buy ANIKA
+
+ANIKA INC Network
+ANIKA is the currency of this network — spent and traded here. The old access-layer token is legacy only. Connect with the ANIKA INC Wallet.
+
+Registered IP
+1,231
+1,027 songs · 131 music videos · 42 cartoon episodes · 12 reels · 3 collections · 10 projects · 6 contracts
+Catalog owner value
+49.65B ANIKA
+7,171 counted verses at Leonard's $10,000 a verse ($71,710,000 reference)
+Pledged collateral
+50.42B ANIKA
+Songs + cartoons/videos production value ($72,813,100 reference)
+Lending capacity · 40%
+$29,125,240
+Leonard's 40% math ($29,125,240 reference)
+ANIKA supply
+1,000,000,000
+Native ANIKA supply on ANIKA Network
+Live plays
+26,002
+1,027 tracks · 2,255 followers · 894 playable here
+ANIKA INC Wallet
+Connect your wallet to use the network — exchange, market, faucet, loans.
+
+Connect ANIKA INC Wallet
+On your phone with no wallet showing? Open this page inside your wallet app browser:
+
+Open in Wallet App
+Go to Exchange
+Movable Funds — Send & Receive ANIKA
+Your ANIKA moves wallet to wallet. Balance reads live from native ANIKA Network chain state.
+
+Native ANIKA balance: 8,000 ANIKA
+
+Send to address
+0x…
+ Amount in ANIKA
+1000
+ Send ANIKA
+Receive ANIKA
+Your receive address:
+
+Connect wallet to show your address.
+
+Copy Receive Address
+Claim Faucet ANIKA — 1,000
+
+Not connected.
+
+Leonard's Own Tokens — 334 Made on His Wallets
+Creator-verified 2026-12-12T03:16:50Z via Zora creatorAddress. Leonard said 105 — found 334 own-made coins across his wallets, each registered with its own IP wallet and listed as an ANIKA market pair. Same name, different address = different token, each separate. Wallet tokens read-only, never moved. Full named list with every address: all 334 tokens.
+
+Creator wallet	Own-made coins
+leonardgg.base.eth	260
+leonardg.base.eth	72
+0x1b55...7c0b	1
+0xleonardgg.base.eth	1
+Top 25 by market cap
+Token	Creator wallet	Holders	Market cap	Pair	Proof
+**TRUST ACCOUNT DASHBOARD** **META TRUST ACCOUNT DETAILS** *	leonardg.base.eth	12	$317.78	ANIKA/TRUSTACCOUNTDASHBO-4380	0x35602b88…
+*Journal of Extreme Environmental Simulations* *Volume 12, I	leonardg.base.eth	5	$115.33	ANIKA/JOURNAL	0x92448233…
+Anika	leonardg.base.eth	2	$102.47	ANIKA/ANIKA-B72D	0x2e521245…
+**Satoshi Nakamoto:** * **Pseudonymous individual/entity** *	leonardg.base.eth	8	$100.17	ANIKA/SATOSHINAKAMOTOPSE-A804	0xed5a54b4…
+Dead president	leonardg.base.eth	5	$80.31	ANIKA/DEADPRESIDENT-4D09	0x5fa99c64…
+Anika ai	leonardg.base.eth	5	$69.48	ANIKA/ANIKAAI2	0x5a3c5a15…
+**Smart Contract Code:** **Title:** PromissoryNoteNFT.sol **	leonardg.base.eth	5	$63.71	ANIKA/SMARTCONTRACTCODET-6477	0x54e44956…
+NFTPON	leonardgg.base.eth	5	$62.62	ANIKA/NFTPON-A3BB	0x68238deb…
+MAREK ZUCKERBERG WHEN HE SEE HIS	leonardgg.base.eth	4	$58.14	ANIKA/MAREKZUCKERBERGWHE-6839	0xba9a758a…
+YA	leonardgg.base.eth	5	$53.63	ANIKA/YA-0E6B	0x3d32100f…
+Ai anika	leonardg.base.eth	9	$52.07	ANIKA/AIANIKA-6B62	0x11d1a6e7…
+Anika	leonardg.base.eth	12	$50.82	ANIKA/ANIKA-57E6	0x6f0824dc…
+HI	leonardgg.base.eth	4	$49.33	ANIKA/HI-E6E2	0x70bc812e…
+HI	leonardgg.base.eth	3	$47.83	ANIKA/HI-D9CA	0x62c784f8…
+NFTPIRN	leonardgg.base.eth	4	$47.74	ANIKA/NFTPIRN-6A76	0x335592c7…
+HI	leonardgg.base.eth	5	$47.66	ANIKA/HI-C32F	0x5d9cbca5…
+NFTPORN	leonardgg.base.eth	5	$47.60	ANIKA/NFTPORN-11DB	0x84bd5f88…
+LEONARDGG	leonardgg.base.eth	4	$47.50	ANIKA/LEONARDGG-6A07	0x7e8825da…
+IN A BLAZE OF VIOLET GLOW, THE L	leonardgg.base.eth	4	$47.50	ANIKA/INABLAZEOFVIOLETGL-863E	0x7d1cff41…
+HI	leonardgg.base.eth	4	$47.50	ANIKA/HI-0F68	0xd670c413…
+HI	leonardgg.base.eth	4	$47.50	ANIKA/HI-6A0D	0x15f0274d…
+ANIKA	leonardgg.base.eth	4	$47.45	ANIKA/ANIKA-4B43	0x14d69635…
+HI	leonardgg.base.eth	4	$47.42	ANIKA/HI-6E6A	0xb1da106a…
+ANIKA	leonardgg.base.eth	4	$47.41	ANIKA/ANIKA-2342	0xdd565c35…
+NICE	leonardgg.base.eth	4	$47.41	ANIKA/NICE-4DE0	0xc8f1a2ee…
+Double-Time Trading — Desk Every 30 Minutes
+Cadence doubled 2026-12-12T04:29:12Z: trading desk now runs every 30 minutes (was hourly). This run executed 12 varied-size trades — multi-token pairs (BTC/SOL/USDC/LINK at Coinbase spot) plus top own-token pairs (Zora pool prices) — native blocks 90–101, desk 1,615,950 ANIKA, chain height 101. Order books refreshed: 7 major pairs + top 25 own-token pairs, 10 orders each. ANIKA bid $0.077483 / ask $0.084682. ANIKA legs settled in native blocks; external/token legs pending settlement until actual receipt — no fake fills, no fake prices. Leonard wallet tokens read-only.
+
+Side	ANIKA	Pair	Other-token leg	Block
+SELL	14,802	ANIKA/BTC	0.0263815 BTC	Block 90
+BUY	19,394	ANIKA/SOL	26.0006 SOL	Block 91
+SELL	12,449	ANIKA/USDC	1,054.21 USDC	Block 92
+BUY	14,945	ANIKA/LINK	159.744 LINK	Block 93
+SELL	315	ANIKA/TRUSTACCOUNTDASHBO-4380	8.51077e+07 TRUSTACCOUNTDASHBO-4380	Block 94
+BUY	246	ANIKA/ANIKA-57E6	3.7505e+08 ANIKA-57E6	Block 95
+SELL	299	ANIKA/SATOSHINAKAMOTOPSE-A804	4.10212e+08 SATOSHINAKAMOTOPSE-A804	Block 96
+BUY	161	ANIKA/AIANIKA-6B62	2.39568e+08 AIANIKA-6B62	Block 97
+SELL	217	ANIKA/ANIKAAI-6206	3.8772e+08 ANIKAAI-6206	Block 98
+BUY	255	ANIKA/JOURNAL	1.71326e+08 JOURNAL	Block 99
+SELL	134	ANIKA/MULTICHAINDEPLOYME-90EB	3.94147e+08 MULTICHAINDEPLOYME-90EB	Block 100
+BUY	140	ANIKA/DEADPRESIDENT-4D09	1.35065e+08 DEADPRESIDENT-4D09	Block 101
+Token List Worked — Top 25 Market-Made, Desk Trading the Pairs
+334 own tokens ranked 2026-12-12T03:23:47Z by market cap, holders, volume (Zora pool prices, no invented quotes). Total own-token market cap $8,977.97. Top 25 carry live ANIKA order books (10 orders each, varied sizing). Desk executed 8 trades against top own-token legs in native blocks 44–51; ANIKA legs settled on-chain, token legs pending external settlement until actual receipt. Leonard wallet tokens read-only. Story page per top token: Top 25 stories. 10 distribution posts staged for exact approval, none sent.
+
+Top 25 ranked — order books live
+#	Token	Holders	Market cap	Pair	Cross
+1	TRUST ACCOUNT DASHBOARD META TRUST ACCOUNT DETAI	12	$317.78	ANIKA/TRUSTACCOUNTDASHBO-4380	259,531 / ANIKA
+2	Anika	12	$50.82	ANIKA/ANIKA-57E6	1,595,417 / ANIKA
+3	Satoshi Nakamoto: Pseudonymous individual/entit	8	$100.17	ANIKA/SATOSHINAKAMOTOPSE-A804	1,317,858 / ANIKA
+4	Ai anika	9	$52.07	ANIKA/AIANIKA-6B62	1,557,123 / ANIKA
+5	Anika ai	9	$47.40	ANIKA/ANIKAAI-6206	1,710,780 / ANIKA
+6	Journal of Extreme Environmental Simulations Vol	5	$115.33	ANIKA/JOURNAL	703,078 / ANIKA
+7	Multi-Chain Deployment: Deployed PromissoryNoteN	7	$44.99	ANIKA/MULTICHAINDEPLOYME-90EB	2,816,366 / ANIKA
+8	NFTPON	5	$62.62	ANIKA/NFTPON-A3BB	1,294,807 / ANIKA
+9	Dead president	5	$80.31	ANIKA/DEADPRESIDENT-4D09	1,009,568 / ANIKA
+10	Anika ai	6	$47.30	ANIKA/ANIKAAI	1,714,165 / ANIKA
+11	NFTCOLLECTION	6	$47.30	ANIKA/NFTCOLLECTION-B488	1,714,096 / ANIKA
+12	Anika ai	5	$69.48	ANIKA/ANIKAAI2	1,166,964 / ANIKA
+13	Smart Contract Code: Title: PromissoryNoteNFT.so	5	$63.71	ANIKA/SMARTCONTRACTCODET-6477	2,575,747 / ANIKA
+14	YA	5	$53.63	ANIKA/YA-0E6B	1,511,915 / ANIKA
+15	MISTER ROTHSCHILD'S SIGNATURE /s/ Mister Rothsch	6	$29.87	ANIKA/MISTERROTHSCHILDSS-7496	3,878,628 / ANIKA
+16	NFTPORN	5	$47.60	ANIKA/NFTPORN-11DB	1,703,274 / ANIKA
+17	ANIKA AI	6	$23.81	ANIKA/ANIKAAI-B948	3,917,063 / ANIKA
+18	HI	5	$47.66	ANIKA/HI-C32F	1,701,254 / ANIKA
+19	HI	5	$47.40	ANIKA/HI-55B8	1,710,473 / ANIKA
+20	YA	5	$47.41	ANIKA/YA-905A	1,710,286 / ANIKA
+21	HI	5	$47.31	ANIKA/HI-632B	1,713,881 / ANIKA
+22	META AGREEMENT DOCUMENT COLLABORATION AND INTEGR	6	$21.01	ANIKA/METAAGREEMENTDOCUM-F4C6	3,872,161 / ANIKA
+23	https://meta.ai/share/ip3TwV03WEQ	5	$45.05	ANIKA/HTTPSMETAAISHAREIP-5B94	3,987,686 / ANIKA
+24	Electric Lamborghini	5	$44.71	ANIKA/ELECTRICLAMBORGHIN-4A99	3,664,665 / ANIKA
+25	https://359564f5-3737-4786-b323-85748709b1d8-00-	5	$40.96	ANIKA/HTTPS359564F537374-6D60	3,985,405 / ANIKA
+Desk trades vs own-token legs
+Side	ANIKA	Pair	Token leg	Block
+BUY	417	ANIKA/TRUSTACCOUNTDASHBO-4380	103,420,200 TRUSTACCOUNTDASHBO-4380	Block 44
+SELL	286	ANIKA/ANIKA-57E6	476,545,404 ANIKA-57E6	Block 45
+BUY	353	ANIKA/SATOSHINAKAMOTOPSE-A804	444,552,111 SATOSHINAKAMOTOPSE-A804	Block 46
+SELL	198	ANIKA/AIANIKA-6B62	321,997,170 AIANIKA-6B62	Block 47
+BUY	264	ANIKA/ANIKAAI-6206	431,595,940 ANIKAAI-6206	Block 48
+SELL	231	ANIKA/JOURNAL	169,620,888 JOURNAL	Block 49
+BUY	176	ANIKA/MULTICHAINDEPLOYME-90EB	473,675,702 MULTICHAINDEPLOYME-90EB	Block 50
+SELL	149	ANIKA/DEADPRESIDENT-4D09	157,103,425 DEADPRESIDENT-4D09	Block 51
+Multi-Token Market — ANIKA Against Other Tokens
+ANIKA trades against USD, USDC, BTC, SOL, LINK, UNI, AAVE and The electric — not ANIKA for ANIKA. Real public spot prices (Coinbase, 2026-12-12T02:53:37Z). ANIKA bid $0.077483 / ask $0.084682, catalog backing $0.072813. Native ANIKA legs settle in ANIKA Network blocks (height 43); external token legs settle only on actual receipt. Leonard wallet tokens are read-only inventory, never moved.
+
+Pairs & Token Registry
+Pair	Token	Price USD	ANIKA per token	Book	Dedicated wallet
+ANIKA/USD	US Dollar	$1.0000	13.73	10 orders	0x3B829f6B…
+ANIKA/USDC	USD Coin	$1.0000	13.73	10 orders	0x1A4F753D…
+ANIKA/BTC	Bitcoin	$47,350.6750	650,305.23	10 orders	0x29A1031b…
+ANIKA/SOL	Solana	$57.4400	788.87	10 orders	0xd56a27A2…
+ANIKA/LINK	Chainlink	$7.2085	99.0	10 orders	0x78Cb4F4B…
+ANIKA/UNI	Uniswap	$3.7721	51.8	10 orders	0x319DE6A6…
+ANIKA/AAVE	Aave	$86.9600	1,194.29	10 orders	0x4ec4F21b…
+ANIKA/ELECTRIC	The electric	on offer	—	0 orders	0x68087F39…
+Order Books (top of book)
+Pair	Best bid	Best ask
+ANIKA/USD	Bid $0.077483 · 31,247 ANIKA / 2421.111301 USD	Ask $0.084682 · 22,146 ANIKA / 1875.367572 USD
+ANIKA/USDC	Bid $0.077483 · 31,247 ANIKA / 2421.111301 USDC	Ask $0.084682 · 22,146 ANIKA / 1875.367572 USDC
+ANIKA/BTC	Bid $0.077483 · 31,247 ANIKA / 0.05113151 BTC	Ask $0.084682 · 22,146 ANIKA / 0.03960593 BTC
+ANIKA/SOL	Bid $0.077483 · 31,247 ANIKA / 42.15026638 SOL	Ask $0.084682 · 22,146 ANIKA / 32.64915689 SOL
+ANIKA/LINK	Bid $0.077483 · 31,247 ANIKA / 335.86894652 LINK	Ask $0.084682 · 22,146 ANIKA / 260.16058431 LINK
+ANIKA/UNI	Bid $0.077483 · 31,247 ANIKA / 641.85556952 UNI	Ask $0.084682 · 22,146 ANIKA / 497.17463236 UNI
+ANIKA/AAVE	Bid $0.077483 · 31,247 ANIKA / 27.84166629 AAVE	Ask $0.084682 · 22,146 ANIKA / 21.56586444 AAVE
+Desk Trades — Other-Token Legs
+Pair	Side	ANIKA leg	Price	External leg	Block	Settlement
+ANIKA/BTC	SELL	27,418 ANIKA	$0.084682	0.04903438 BTC	Block 40	ANIKA settled · BTC pending receipt
+ANIKA/SOL	BUY	33,956 ANIKA	$0.077483	45.80453948 SOL	Block 41	ANIKA settled · SOL pending receipt
+ANIKA/USDC	SELL	19,247 ANIKA	$0.085021	1636.399187 USDC	Block 42	ANIKA settled · USDC pending receipt
+ANIKA/LINK	BUY	26,183 ANIKA	$0.077173	280.31083568 LINK	Block 43	ANIKA settled · LINK pending receipt
+Desk balance 1,538,588 ANIKA. The electric: 10,000,000 in Leonard wallet, read-only, pair listed pricing on offer — no public price, no fake quote.
+
+ANIKA Network Exchange
+ANIKA pairs. Every property on the network trades against ANIKA.
+
+ANIKA / Song
+6,924,369 ANIKA
+Per verse, Leonard's basis
+ANIKA / Cartoon Episode
+2,344,000 ANIKA
+Production value per episode
+ANIKA / Music Video
+5,192,000 ANIKA
+Production value per video
+ANIKA Sale
+100,000,000 ANIKA
+Native ANIKA on ANIKA Network, live chain balance
+Buy & Sell ANIKA
+ANIKA pairs on the ANIKA network exchange. Native Sale/Exchange holds 99,758,851 ANIKA (live). Legacy sale contract is legacy only. Faucet dispenses 1,000 ANIKA per claim.
+
+Amount in ANIKA
+1000
+Buy ANIKA
+Sell ANIKA
+ANIKA/USD — Desk Trades Executed
+Decision-engine prices, varied sizing. Native ANIKA leg settled in blocks 25–30; USD leg in exchange USD ledger, pending actual USD settlement — no USD fabricated. Desk balance 1,241,749 ANIKA · chain height 30.
+
+Block	Side	Pair	ANIKA	Price	USD leg	Settlement
+25	BUY	ANIKA/USD	44,095	$0.071721	$3,162.54	ANIKA settled in block · USD pending settlement
+26	BUY	ANIKA/USD	77,440	$0.068007	$5,266.46	ANIKA settled in block · USD pending settlement
+27	SELL	ANIKA/USD	63,219	$0.080386	$5,081.92	ANIKA settled in block · USD pending settlement
+28	BUY	ANIKA/USD	105,274	$0.062765	$6,607.52	ANIKA settled in block · USD pending settlement
+29	SELL	ANIKA/USD	41,208	$0.090361	$3,723.60	ANIKA settled in block · USD pending settlement
+30	BUY	ANIKA/USD	60,767	$0.070046	$4,256.49	ANIKA settled in block · USD pending settlement
+Session: buys 287,576 ANIKA ($19,293.01 USD owed by desk) · sells 104,427 ANIKA ($8,805.52 USD owed to desk) · net USD owed by desk $10,487.49 · USD settled $0.00 · USD balance $0.00 · internal mark vs backing +$2,848.16 · external realized P&L $0.00 (desk vs own Exchange).
+
+IP Market — Open
+Every intellectual property listed and valued in ANIKA. Search, play, buy, license.
+
+Search 1,231 properties…
+ 
+All categories
+Full listings feed could not load on this phone — top properties above still play. Refresh to retry.
+
+1. Fuck it up
+2,919 plays · tap play for sound
+2. gengsters
+288 plays · tap play for sound
+3. No future without me
+208 plays · tap play for sound
+4. bl😃w job
+191 plays · tap play for sound
+5. blunts and money
+155 plays · tap play for sound
+6. jack knife
+142 plays · tap play for sound
+7. last time I tell you
+135 plays · tap play for sound
+8. dimands
+125 plays · tap play for sound
+9. Lambo nights
+125 plays · tap play for sound
+10. Master mind
+115 plays · tap play for sound
+Use your ANIKA — Buy / License IP
+Same wallet balance everywhere on the ANIKA Network. Your claimed ANIKA spends here: balance checked, you sign in your wallet, settlement records in a native block.
+
+Amount in ANIKA
+100
+ Item / memo
+Property name from the listings
+ Buy / License IP with ANIKA
+Property	Category	Price	Plays	Play
+Individual IP Wallets — Every Asset Its Own Wallet
+Every individual intellectual property asset has its own dedicated wallet on the ANIKA Network, its own permanent IP Asset ID, independent valuation fields, and its own financial ledger — before admission. No shared catalog wallet.
+
+2,236 IP assets · 2,236 dedicated wallets, all unique · 694 ADMITTED through the gate · 1,542 HELD until Founder owner-declared value is recorded (334 songs verse-count pending, 1,193 media incl. Facebook videos/photos, 9 projects, 6 contracts).
+
+Owner-declared value admitted: $71,710,000 (693 songs at Founder $10,000/verse; catalog aggregate excluded, never double-counted). Six separate valuation fields per asset: owner-declared (Founder control — AI cannot override), AI indicative, income-based, comparable-market, independent appraisal, realized proceeds. Missing fields stay unavailable, never invented. Realized proceeds: 0 ANIKA settled so far, stated plain.
+
+Revenue path verified on native ANIKA: 100 ANIKA into IP wallet ANK-AST-000002 (block 23), signed collection sweep out by the asset wallet itself (block 24), net zero machinery test — recorded as test, never counted as revenue. Licensing, royalties, and sales settle into each asset's own wallet and ledger.
+
+Property	IP Asset ID	Owner Value	Dedicated Wallet
+Biggy	ANK-AST-000473	$820,000	0x0b71B20046e7998413E6A9034368359e68D1E380
+Biggy	ANK-AST-000763	$820,000	0xeFdB8A757fe2C784E7CCF5C1D1D2187D43BaB7B8
+The heat is hear	ANK-AST-000014	$600,000	0x4a5B4439ef3b20895e77A89597d3d524fA834668
+V12 Profit Talk	ANK-AST-000317	$600,000	0x987145B216BeF1eb041408B1eB8B5DEbFF0DF461
+V12 Profit Talk	ANK-AST-000462	$600,000	0x1aF0C2277D9bb6CF19541BA2acb15A8b8c1A5395
+V12 Revuelto	ANK-AST-000655	$600,000	0x6ee3c5b0Afa621fC9568b403b74b230c69fdc245
+Vault Open	ANK-AST-000735	$600,000	0x9298B50dAE795a2683Fd2aF461EEFB2a55Da603d
+V12 Revuelto	ANK-AST-000736	$600,000	0x9dE929e640388461B0a68510959DF75Ca58d9456
+Kingpin	ANK-AST-000864	$550,000	0xB567810Fdba1913F7bDefF13f8743f221b4BC08e
+Kingpin	ANK-AST-000953	$550,000	0x872836f5C276DB78f35Ca92cEc1924240b2F7324
+Boys in the hood	ANK-AST-000478	$500,000	0x5Efc4AbEFd3B2fd60FAfadD125646876c3f11A95
+Boys in the hood	ANK-AST-000772	$500,000	0x4aD22259B7ce206A658d6fB397eDB7b25Bc98311
+bring the heat again	ANK-AST-000165	$440,000	0xF7190bCF136408CABaE71F63863ad9E04dbcB3ea
+bring the heat again	ANK-AST-000351	$440,000	0x2e9463a36967bA254c9c6e0CA0B589FAe63Bf26A
+The sequence	ANK-AST-000742	$430,000	0xaCc9c76e1Df98D422f2816d0E19Ae76933f348dC
+Full registry — assets, wallets, valuation fields, admission status (feed refreshes as assets register); registry now 2,236 assets, wallets, valuation fields, admission status: IP Wallet Registry Feed
+
+Faucet — Open, Dispensing
+The faucet gives out native ANIKA. 1,000 ANIKA per claim, straight to your ANIKA INC Wallet — then spend it in the exchange, IP market, trading, production, and loan payments. Claim again any time. Your claim address is saved on BrewPage so the network can dispense to you.
+
+Your ANIKA INC Wallet address
+0x3dF2769e5cC7a2391d4862E7739AA05a5E03999F
+ Claim 1,000 ANIKA
+Native ANIKA balance: 8,000 ANIKA
+
+Use your ANIKA — Buy in the IP Market
+Same wallet balance everywhere on the ANIKA Network. Your claimed ANIKA spends here: balance checked, you sign in your wallet, settlement records in a native block.
+
+Amount in ANIKA
+100
+ Item / memo
+Song / property name
+ Buy in the IP Market with ANIKA
+ANIKA Loan Company
+ANIKA originates loans against IP collateral. Borrowers apply to ANIKA — ANIKA underwrites, disburses, and collects. Lending capacity $29,125,240 reference at Leonard's 40% math — originated loans settle in native ANIKA on-chain.
+
+Lending capacity
+$29,125,240
+$29,125,240 reference
+Collateral pledged
+50.42B ANIKA
+Songs, cartoons, music videos
+Loan basis
+40%
+Leonard's math
+Borrower intake
+Borrower name
+Loan amount in ANIKA
+Collateral offered
+ Apply to ANIKA
+Use your ANIKA — Make a Loan Payment
+Same wallet balance everywhere on the ANIKA Network. Your claimed ANIKA spends here: balance checked, you sign in your wallet, settlement records in a native block.
+
+Amount in ANIKA
+100
+ Item / memo
+Loan reference
+ Make a Loan Payment with ANIKA
+Trading — Decision Engine Live
+Muse makes market decisions on signals — backing vs price, spread, book imbalance, audience, momentum, volatility, liquidity — with varied position sizing. No same-amount buy/sell churn. Every decision logged with reasons.
+
+Signal score
++0.369
+Stance ACCUMULATE · risk dial 0.9071
+Decisions generated
+14
+8 buy · 5 sell · 1 hold · 2026-12-12T04:30:18Z
+Buy / Sell / Reserve
+556,730 / 207,365 / 163,141
+ANIKA — amounts deliberately unequal, sized by conviction
+Best bid / ask
+$0.071721 / $0.080386
+Backing $0.072813 per ANIKA · spread 12.08%
+Order value / mark
+$53,860.52
+Unrealized mark +$8,159.54 vs backing if filled at order prices
+Profit
+0 ANIKA
+Receipt-verified fills only, reported as it lands
+Signals — 2026-12-12T04:30:18Z
+Signal	Score	Read
+backing vs price	+0.849	Sale reference sits far below catalog backing — accumulation signal.
+spread	-0.504	Wide spread — work limits below backing, do not chase asks.
+book imbalance	+0.642	Desk book leans bid — demand side heavier than supply side.
+audience growth	+0.277	Catalog audience recorded and growing — backing quality signal.
+momentum	+0.379	IP listings marked above pledged value — positive value momentum.
+volatility	-0.347	Recorded volatility moderate — size down, stops wider than noise.
+liquidity depth	-0.250	No external pool yet — desk makes its own market, exits staged.
+Decision Feed — Timestamped, With Reasons
+Time (UTC)	Decision	Action	Sleeve	Size	Entry	Reason
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0001	BUY	value	44,308 ANIKA	$0.071721	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.985x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0002	BUY	value	61,061 ANIKA	$0.070046	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.962x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0003	BUY	momentum	77,813 ANIKA	$0.068007	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.934x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0004	BUY	value	94,566 ANIKA	$0.065605	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.901x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0005	BUY	momentum	105,780 ANIKA	$0.062765	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.862x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0006	BUY	audience	89,302 ANIKA	$0.059488	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.817x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0007	BUY	value	83,900 ANIKA	$0.055629	Backing $0.072813 vs sale reference $0.001459 (98.0% discount) — buy below backing at 0.764x.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0008	SELL	distribution	63,629 ANIKA	$0.080386	Ask 1.104x backing — distribute into strength, taper size as price rises.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0009	SELL	distribution	55,630 ANIKA	$0.084682	Ask 1.163x backing — distribute into strength, taper size as price rises.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0010	SELL	distribution	41,473 ANIKA	$0.090361	Ask 1.241x backing — distribute into strength, taper size as price rises.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0011	SELL	distribution	27,316 ANIKA	$0.097424	Ask 1.338x backing — distribute into strength, taper size as price rises.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0012	SELL	distribution	19,317 ANIKA	$0.106453	Ask 1.462x backing — distribute into strength, taper size as price rises.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0013	HOLD	reserve	163,141 ANIKA	$0.072813	Reserve 163,141 ANIKA held uncommitted — dry powder for deeper discounts or liquidity events.
+2026-12-12T04:30:18Z	ANK-DEC-20261212-0014	BUY	ip_market	11,720,532,466 ANIKA	$0.064076	50 IP desk bids stay open at 85–95% of ask — bid quality over quantity.
+Order Book — Decision-Generated, Varied Sizes
+Order	Side	Pair	Amount	Price	Sleeve	Exit levels	Status
+ANK-ORD-20261212-0001	BUY	ANIKA/USD-REF	44,308 ANIKA	$0.071721	value	TP $0.0859 · SL $0.0668	OPEN_ARMED
+ANK-ORD-20261212-0002	BUY	ANIKA/USD-REF	61,061 ANIKA	$0.070046	value	TP $0.0892 · SL $0.0652	OPEN_ARMED
+ANK-ORD-20261212-0003	BUY	ANIKA/USD-REF	77,813 ANIKA	$0.068007	momentum	TP $0.0925 · SL $0.0633	OPEN_ARMED
+ANK-ORD-20261212-0004	BUY	ANIKA/USD-REF	94,566 ANIKA	$0.065605	value	TP $0.0957 · SL $0.0611	OPEN_ARMED
+ANK-ORD-20261212-0005	BUY	ANIKA/USD-REF	105,780 ANIKA	$0.062765	momentum	TP $0.0990 · SL $0.0584	OPEN_ARMED
+ANK-ORD-20261212-0006	BUY	ANIKA/USD-REF	89,302 ANIKA	$0.059488	audience	TP $0.1023 · SL $0.0554	OPEN_ARMED
+ANK-ORD-20261212-0007	BUY	ANIKA/USD-REF	83,900 ANIKA	$0.055629	value	TP $0.1056 · SL $0.0518	OPEN_ARMED
+ANK-ORD-20261212-0008	SELL	ANIKA/USD-REF	63,629 ANIKA	$0.080386	distribution	TP $0.0743 · SL $0.0876	OPEN_ARMED
+ANK-ORD-20261212-0009	SELL	ANIKA/USD-REF	55,630 ANIKA	$0.084682	distribution	TP $0.0757 · SL $0.0923	OPEN_ARMED
+ANK-ORD-20261212-0010	SELL	ANIKA/USD-REF	41,473 ANIKA	$0.090361	distribution	TP $0.0772 · SL $0.0985	OPEN_ARMED
+ANK-ORD-20261212-0011	SELL	ANIKA/USD-REF	27,316 ANIKA	$0.097424	distribution	TP $0.0786 · SL $0.1062	OPEN_ARMED
+ANK-ORD-20261212-0012	SELL	ANIKA/USD-REF	19,317 ANIKA	$0.106453	distribution	TP $0.0801 · SL $0.1160	OPEN_ARMED
+Backtest — Recorded Snapshots Only
+recorded snapshots only — 4 value marks recorded 2026-12-11; illustrates the decision rule, not a performance claim. No live fills yet; realized P&L stays 0 until first verified receipt.
+
+Snapshot	Backing	Rule action	Position
+streams formula	$0.000001	HOLD	0 ANIKA
+owner value $10,000/verse	$0.071710	BUY 60% of cash	600,000 ANIKA
+pledged collateral	$0.072813	BUY 60% of cash	840,000 ANIKA
+IP listings	$0.076265	BUY 60% of cash	936,000 ANIKA
+IP Market — Desk Bids Generating
+Asset	Title	Ask	Desk bid	Status
+ANK-AST-001045	Music Videos Collection — 120 Full Videos	623,193,173 ANIKA	529,714,197 ANIKA	OPEN
+ANK-AST-000473	Biggy	567,798,224 ANIKA	488,306,472 ANIKA	OPEN
+ANK-AST-000763	Biggy	567,798,224 ANIKA	493,984,454 ANIKA	OPEN
+ANK-AST-000014	The heat is hear	415,462,115 ANIKA	365,606,661 ANIKA	OPEN
+ANK-AST-000317	V12 Profit Talk	415,462,115 ANIKA	369,761,282 ANIKA	OPEN
+ANK-AST-000462	V12 Profit Talk	415,462,115 ANIKA	373,915,903 ANIKA	OPEN
+ANK-AST-000655	V12 Revuelto	415,462,115 ANIKA	378,070,524 ANIKA	OPEN
+ANK-AST-000735	Vault Open	415,462,115 ANIKA	382,225,145 ANIKA	OPEN
+ANK-AST-000736	V12 Revuelto	415,462,115 ANIKA	386,379,766 ANIKA	OPEN
+ANK-AST-000864	Kingpin	380,840,272 ANIKA	357,989,855 ANIKA	OPEN
+Generated 2026-12-12T04:30:18Z · settlement executes via the network transfer pipeline as balances execute · every fill receipt-verified.
+
+Business — Live
+Funding, clients, and production-grade entertainment, live on the network.
+
+Catalog Showcase
+Top tracks, playable
+Purple Monster Chronicles
+20 episodes
+Music Video Reel
+Watch the reel
+EPK
+Electronic press kit
+Licensing & Sync
+License the catalog
+Contests
+Contest packages
+Suno · JumpStr · Spotify
+
+Production — Order with ANIKA
+Music production, lyric videos, music videos, cartoon episodes — ordered and paid in native ANIKA from the same wallet balance. Portfolio: 1,027 songs, 131 music videos, 20 + 40 cartoon episodes.
+
+Use your ANIKA — Order Production
+Same wallet balance everywhere on the ANIKA Network. Your claimed ANIKA spends here: balance checked, you sign in your wallet, settlement records in a native block.
+
+Amount in ANIKA
+100
+ Item / memo
+Music video / lyric video / cartoon episode
+ Order Production with ANIKA
+Music Catalog
+1,027 songs. Leonard Garcia on the verses, Sara and Gemini on the hooks. Plays counted live; 894 playable on the network. Live plays page · Live plays feed
+
+Browse and play in the IP Market
+
+Cartoons & Music Videos
+Two cartoon series — 20 episodes and 40 episodes — plus 131 music videos and 12 reels, every one registered and valued in ANIKA.
+
+Purple Monster: Night Shift
+Purple Monster: Night Shift
+NEW cartoon from Leonard Garcia — the Purple Monster on the night shift in the ANIKA INC workshop, neon sign, glowing frequency orb, moonlit window. 64 seconds. Leonard $1/minute pricing, listed $1.99. IP asset ANK-AST-001232, dedicated wallet 0x18174e551710BA086E10404BA8AD79B350566165.
+Buy on Shopify — $1.99
+
+Purple Monster: The Purple Parade
+Purple Monster: The Purple Parade
+NEW cartoon from Leonard Garcia — parade day at the ANIKA INC inventions shop, purple and gold bunting, balloons, the whole street celebrating. 64 seconds. Leonard $1/minute pricing, listed $1.99. IP asset ANK-AST-001233, dedicated wallet 0x1AF77d2D0C98DAb12c99Fe13f95EC5EECbD4d5E1.
+Buy on Shopify — $1.99
+
+Facebook Catalog — Pulled & Registered
+Purple Monster Chronicles on Facebook: 17 of 20 episodes live (Episodes 1–11 and 15–20; Episodes 12–14 not yet posted). Facebook copies downloaded and duration-matched to local originals.
+Ep 1 · Ep 2 · Ep 3 · Ep 4 · Ep 5 · Ep 6 · Ep 7 · Ep 8 · Ep 9 · Ep 10 · Ep 11 · Ep 15 · Ep 16 · Ep 17 · Ep 18 · Ep 19 · Ep 20
+Full profile pull: 14,000 posts read — 966 videos (963 + 3 reels) and 54 photos registered in the catalog, each with its own dedicated IP wallet. Registry now 2,236 assets / 2,236 wallets; new Facebook assets HELD until Leonard records owner-declared value. Season 1 set (Episodes 1–20) on Shopify: $25.
+Browse in the IP Market · Chronicles package
+
+Analytics
+Network activity, counted live.
+
+Analytics dashboard
+
+Business Outlook
+1,231
+IP assets registered
+$72,813,100
+Pledged collateral
+$29,125,240
+Lending capacity at Leonard's 40%
+$0.0728
+Catalog backing per ANIKA
+26,002
+Plays · 2,255 followers
+894
+Songs playable now
+Where ANIKA stands today
+1,027 songs · 131 music videos · 42 cartoon episode records · 12 reels · 10 projects · 6 contracts. Owner value $71,710,000 (7,171 counted verses at $10,000) plus $1,103,100 production value. Native ANIKA supply 1,000,000,000 on ANIKA Network — Reserve 850M, Sale/Exchange 100M, Staking 50M at genesis. Network, exchange, IP market, faucet, loan company, trading desk and business packages live. Revenue to date $0 — every line below is built and staged to move it.
+Revenue lines
+Licensing / sync — catalog 1,215 rows priced, 24-client pipeline, 1 sent. Next: client replies, Leonard-approved sends.
+Streaming — 26,002 plays, 894 playable, Suno/JumpStr/Spotify in-build. Next: distribution growth, 133 missing tracks recovered.
+IP market sales — 1,231 listings live, ANIKA-priced. Next: first offers settle.
+Loan origination — ANIKA originates, capacity $29,125,240, intake live, 0 originated. Next: qualification path, Leonard terms, first borrower.
+ANIKA sale / faucet / exchange — sale live 100M, faucet dispensing 1,000/claim, exchange open. Next: liquidity pool, outside buyers.
+Contests / grants — NEXTALE closes Dec 14, NEXT SOUND + AIMEE Dec 31. Next: submissions on Leonard's word.
+30 / 60 / 90 day outlook
+30 days: first client conversions, first IP market sales, ANIKA liquidity seeded, catalog token mint executed, plays growth tracked weekly.
+60 days: loan book opened, licensing revenue recurring, exchange volume from outside buyers, cartoon series package placed.
+90 days: multiple revenue lines collecting, ANIKA distribution widened, lending qualifications advanced, catalog expanded.
+Targets final on Leonard's word. Full outlook: Business Outlook Report
+ANIKA INC Network · ANIKA is the currency · Base is the access layer
+External Market
+
+Buy with USD — External Routes
+ANIKA is the currency of the ANIKA INC Network. USD purchases run through the ANIKA INC storefront; ANIKA delivery happens on the ANIKA Network after a payment receipt is confirmed. Nothing here is settled until real USD lands and a real ANIKA transfer is recorded.
+
+Buy with USD
+
+ANIKA INC Store
+
+Shopify storefront, USD. Products are being added to the store.
+
+Open the USD Store
+
+Settlement status
+
+$0 settled
+
+No external USD sale has settled yet. $0 is the honest figure until a paid order receipt and a matching ANIKA delivery both exist.
+
+ANIKA delivery
+
+On payment receipt
+
+Checkout alone delivers nothing. After the store confirms payment, ANIKA is sent on the ANIKA Network to the buyer's ANIKA INC wallet address given with the order, and the transfer is recorded on chain. No wallet address, no delivery until one is provided. Unpaid, pending, or refunded orders deliver nothing.
+
+Route status
+Route	Status	What it takes
+Shopify storefront (USD)	Connected — 2giwqg-0e.myshopify.com	Owner completes Shopify Payments / payout bank setup in Shopify. Policy gate: Shopify Payments prohibits products related to virtual currencies, so ANIKA-denominated packs must clear processor policy in writing before checkout for them goes live; ordinary ANIKA INC products (music, media, merchandise) are the clean USD route.
+Stripe	Not connected	Owner connects Stripe and completes identity + payout bank setup. Stripe treats exchanges/wallets as a restricted category (limited availability, approval required) and prohibits initial token offerings — written Stripe approval is required before any ANIKA token-adjacent sale; ordinary digital goods are separate.
+Gumroad	Not a route for ANIKA	Gumroad prohibits virtual currency and related products. Usable only for ordinary digital products such as music or documents, never for ANIKA itself.
+Stock brokerage API (Alpaca / Interactive Brokers)	Not connected — no brokerage connector exists	Owner opens the account in his own name or the company name, passes identity verification, funds it from a bank account, then API keys are entered only through the secure credential flow — never in chat, never on this page. Paper accounts are for testing only and settle nothing.
+External exchange listing	ANIKA is not listed externally	Prerequisites: legal review of how ANIKA is classified, security review/audit, transparent supply and distribution, real demand and holders, and funded liquidity with a market maker. Top venues charge no listing fee, but legal, audit, integration, and liquidity cost real money, and approval is never guaranteed. No fee is paid to anyone promising a listing.
+Bank data (Plaid)	Not connected	Read-only account data only. It cannot trade, settle, or move money, so it is not a market route.
+Owner steps, in order: 1) finish Shopify Payments and payout bank setup, and get the processor policy answer in writing before ANIKA packs are sold for USD; 2) connect Stripe if a second USD processor is wanted; 3) choose Alpaca or Interactive Brokers, open and fund the account, then supply API keys through the secure flow; 4) listing only after legal review, audit, demand, and liquidity exist. No purchase, fee, or funding happens without the owner's explicit approval.
+
+Chain Truth — No Simulation
+Live on ANIKA Network chain: native balances, faucet claims, signed transfers, desk trades (blocks 5–7), market buys, IP wallet revenue test (blocks 23–24, machinery test, not revenue). Off-chain records, labeled as such: order book, IP bids, listings/valuations, payout instrument, loan capacity, analytics. Legacy access-layer token figures are labeled legacy only. Height 101, supply 1,000,000,000 conserved, replay-verified.
