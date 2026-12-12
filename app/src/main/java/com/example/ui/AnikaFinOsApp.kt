@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Paid
 import androidx.compose.material.icons.filled.Psychology
@@ -59,6 +60,7 @@ import com.example.ui.components.OriginateFacilityDialog
 import com.example.ui.components.SystemAuditDialog
 import com.example.ui.components.TokenizeIpDialog
 import com.example.ui.components.TransferFundsDialog
+import com.example.ui.components.UccWriteGateDialog
 import com.example.ui.screens.BankingTreasuryScreen
 import com.example.ui.screens.BaseBlockchainScreen
 import com.example.ui.screens.CapitalFinancingScreen
@@ -67,6 +69,8 @@ import com.example.ui.screens.DoubleEntryLedgerScreen
 import com.example.ui.screens.ExecutiveDashboardScreen
 import com.example.ui.screens.IpCollateralUccScreen
 import com.example.ui.screens.MetaMuseOperationsScreen
+import com.example.ui.screens.RealMarketScreen
+import com.example.ui.screens.UccFilingManagementScreen
 import com.example.ui.screens.UniversalTransactionsScreen
 import com.example.ui.theme.BaseBlue
 import com.example.ui.theme.BorderSubtle
@@ -97,6 +101,11 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
     val repayments by viewModel.repayments.collectAsState()
     val collateralAssets by viewModel.collateralAssets.collectAsState()
     val uccFilings by viewModel.uccFilings.collectAsState()
+    val uccAdapters by viewModel.uccAdapters.collectAsState()
+    val uccVerificationLogs by viewModel.uccVerificationLogs.collectAsState()
+    val selectedBaseChainId by viewModel.selectedBaseChainId.collectAsState()
+    val isVerifyingUcc by viewModel.isVerifyingUcc.collectAsState()
+    val pendingWriteGate by viewModel.pendingWriteGate.collectAsState()
     val agentLogs by viewModel.agentLogs.collectAsState()
     val vaultShardState by viewModel.vaultShardState.collectAsState()
     val stealthAddressResult by viewModel.stealthAddressResult.collectAsState()
@@ -159,6 +168,7 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
                     onRunAudit = { viewModel.runSystemAudit() },
                     isDecoyMode = isDecoyMode
                 )
+                FinOsNavSection.REAL_MARKET -> RealMarketScreen(viewModel = viewModel)
                 FinOsNavSection.BANKING -> BankingTreasuryScreen(
                     entities = entities,
                     accounts = accounts,
@@ -190,7 +200,38 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
                 FinOsNavSection.COLLATERAL_UCC -> IpCollateralUccScreen(
                     assets = collateralAssets,
                     uccFilings = uccFilings,
-                    onOpenFileUcc = { showFileUccDialog = true }
+                    onOpenFileUcc = { showFileUccDialog = true },
+                    onNavigateToUccManagement = { viewModel.navigateTo(FinOsNavSection.UCC_FILINGS) }
+                )
+                FinOsNavSection.UCC_FILINGS -> UccFilingManagementScreen(
+                    assets = collateralAssets,
+                    uccFilings = uccFilings,
+                    uccAdapters = uccAdapters,
+                    verificationLogs = uccVerificationLogs,
+                    selectedBaseChainId = selectedBaseChainId,
+                    isVerifying = isVerifyingUcc,
+                    onSelectBaseChain = { viewModel.setTargetBaseChain(it) },
+                    onCreateDraft = { asset, debtor, state ->
+                        viewModel.createDraftUccFiling(asset, debtor, state)
+                    },
+                    onSubmitNewUcc1WriteGate = { asset, debtor, state ->
+                        viewModel.requestWriteGateNewUcc1(asset, debtor, state)
+                    },
+                    onValidateFiling = { filing -> viewModel.validateUccFiling(filing) },
+                    onRecordDraftWriteGate = { filing -> viewModel.requestWriteGateRecordDraft(filing) },
+                    onVerifyFilingWithAdapters = { filing -> viewModel.verifyUccFiling(filing) },
+                    onRequestUcc3Continuation = { filing -> viewModel.requestWriteGateUcc3Continuation(filing) },
+                    onRequestUcc3Amendment = { filing, summary -> viewModel.requestWriteGateUcc3Amendment(filing, summary) },
+                    onRequestUcc3Termination = { filing -> viewModel.requestWriteGateUcc3Termination(filing) },
+                    onUpdateSevenState = { filing, key, newVal -> viewModel.updateUccSevenState(filing, key, newVal) },
+                    onCheckAdapterHealth = { adapterId -> viewModel.checkUccAdapterHealth(adapterId) },
+                    onVerifyAllAdaptersOnDemand = { viewModel.verifyAllUccAdaptersOnDemand() },
+                    onBindAdapterCredentials = { adapterId, primaryId, secret ->
+                        viewModel.bindUccAdapterCredentials(adapterId, primaryId, secret)
+                    },
+                    onClearAdapterCredentials = { adapterId ->
+                        viewModel.clearUccAdapterCredentials(adapterId)
+                    }
                 )
                 FinOsNavSection.ACCOUNTING -> DoubleEntryLedgerScreen(
                     ledgerEntries = ledgerEntries,
@@ -263,6 +304,14 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
         SystemAuditDialog(
             report = report,
             onDismiss = { viewModel.clearAuditReport() }
+        )
+    }
+
+    pendingWriteGate?.let { gateReq ->
+        UccWriteGateDialog(
+            request = gateReq,
+            onApprove = { viewModel.confirmWriteGateRequest() },
+            onCancel = { viewModel.dismissWriteGateRequest() }
         )
     }
 }
@@ -347,11 +396,13 @@ fun FinOsNavigationRail(
 ) {
     val navItems = listOf(
         Pair(FinOsNavSection.DASHBOARD, Icons.Default.Dashboard),
+        Pair(FinOsNavSection.REAL_MARKET, Icons.Default.Paid),
         Pair(FinOsNavSection.BANKING, Icons.Default.AccountBalance),
         Pair(FinOsNavSection.COMMERCE, Icons.Default.ReceiptLong),
         Pair(FinOsNavSection.CAPITAL, Icons.Default.Paid),
         Pair(FinOsNavSection.BLOCKCHAIN, Icons.Default.Token),
         Pair(FinOsNavSection.COLLATERAL_UCC, Icons.Default.Description),
+        Pair(FinOsNavSection.UCC_FILINGS, Icons.Default.Gavel),
         Pair(FinOsNavSection.ACCOUNTING, Icons.Default.MenuBook),
         Pair(FinOsNavSection.META_MUSE, Icons.Default.Psychology),
         Pair(FinOsNavSection.TRADING, Icons.Default.SwapHoriz),

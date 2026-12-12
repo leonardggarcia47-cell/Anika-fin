@@ -91,10 +91,26 @@ class CapitalFinancingEngine(
         if (!assessment.isEligible) {
             return@withContext OriginationResult(false, assessment.reason)
         }
+        val hardLtvCeilingCents = (asset.verifiedValuationCents * 0.40).toLong()
+        if (principalCents > hardLtvCeilingCents) {
+            val breachPct = if (asset.verifiedValuationCents > 0) (principalCents.toDouble() / asset.verifiedValuationCents) * 100.0 else 0.0
+            val refusalMsg = "LTV GUARDRAIL BREACH: Requested draw ($${principalCents / 100.0}, ${"%.1f".format(breachPct)}% LTV) exceeds strict 40.0% maximum LTV ceiling for ${asset.title}."
+            dao.insertAgentLog(
+                com.example.data.model.MetaMuseAgentLog(
+                    id = "LOG_LTV_" + UUID.randomUUID().toString().take(8).uppercase(),
+                    agentName = "ANIKA_LTV_GUARDRAIL_ENFORCER",
+                    operationType = "COLLATERAL_VALUATION",
+                    summary = refusalMsg,
+                    decision = "FLAGGED",
+                    confidenceScore = 1.0f
+                )
+            )
+            return@withContext OriginationResult(false, refusalMsg)
+        }
         if (principalCents > assessment.maxAllowableCreditCents) {
             return@withContext OriginationResult(
                 false,
-                "Requested principal ($${principalCents / 100.0}) exceeds max allowable ($${assessment.maxAllowableCreditCents / 100.0})."
+                "Requested principal ($${principalCents / 100.0}) exceeds recommended 35% underwriting target ($${assessment.maxAllowableCreditCents / 100.0})."
             )
         }
 

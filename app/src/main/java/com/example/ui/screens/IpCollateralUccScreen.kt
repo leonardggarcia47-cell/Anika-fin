@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -49,7 +50,8 @@ import com.example.ui.theme.TextSecondary
 fun IpCollateralUccScreen(
     assets: List<IpCollateralAsset>,
     uccFilings: List<UccFilingRecord>,
-    onOpenFileUcc: () -> Unit
+    onOpenFileUcc: () -> Unit,
+    onNavigateToUccManagement: () -> Unit = {}
 ) {
     val totalValuation = assets.sumOf { it.verifiedValuationCents }
     val perfectedCount = assets.count { it.perfectionStatus == "PERFECTED" }
@@ -83,14 +85,24 @@ fun IpCollateralUccScreen(
                         }
                     }
                     Spacer(modifier = Modifier.height(12.dp))
-                    Button(
-                        onClick = onOpenFileUcc,
-                        colors = ButtonDefaults.buttonColors(containerColor = FinOsGold, contentColor = FinOsSurface),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.Gavel, contentDescription = null)
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Record UCC-1 Financing Statement", fontWeight = FontWeight.Bold)
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = onOpenFileUcc,
+                            colors = ButtonDefaults.buttonColors(containerColor = FinOsGold, contentColor = FinOsSurface),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Default.Gavel, contentDescription = null)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Record UCC-1", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = onNavigateToUccManagement,
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("open_ucc_management_button")
+                        ) {
+                            Text("UCC Hub & Adapters", color = FinOsGold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
                     }
                 }
             }

@@ -15,8 +15,15 @@ import com.example.data.model.CommerceSubscription
 import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
+import com.example.data.model.RealMarketSummary
+import com.example.data.model.StagedOutreachPost
+import com.example.data.model.StoreLicensingTier
+import com.example.data.model.TechIntegrationModule
 import com.example.data.model.UccFilingRecord
+import com.example.data.model.UccVerificationAdapterEntity
+import com.example.data.model.UccVerificationLogEntity
 import com.example.data.model.UniversalTransaction
+import com.example.data.model.ZoraRealToken
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -34,9 +41,16 @@ import kotlinx.coroutines.launch
         CapitalRepayment::class,
         IpCollateralAsset::class,
         UccFilingRecord::class,
-        MetaMuseAgentLog::class
+        UccVerificationAdapterEntity::class,
+        UccVerificationLogEntity::class,
+        MetaMuseAgentLog::class,
+        RealMarketSummary::class,
+        ZoraRealToken::class,
+        StoreLicensingTier::class,
+        TechIntegrationModule::class,
+        StagedOutreachPost::class
     ],
-    version = 1,
+    version = 3,
     exportSchema = false
 )
 abstract class FinOsDatabase : RoomDatabase() {
@@ -110,8 +124,8 @@ abstract class FinOsDatabase : RoomDatabase() {
                     accountNumberMask = "••••4829",
                     routingNumberMask = "••••0119",
                     accountType = "TREASURY",
-                    ledgerBalanceCents = 12_850_000_00L,
-                    availableBalanceCents = 12_850_000_00L,
+                    ledgerBalanceCents = 0L,
+                    availableBalanceCents = 0L,
                     isExternal = false
                 ),
                 BankingAccount(
@@ -121,42 +135,81 @@ abstract class FinOsDatabase : RoomDatabase() {
                     accountNumberMask = "••••9124",
                     routingNumberMask = "••••0119",
                     accountType = "OPERATING",
-                    ledgerBalanceCents = 3_420_500_00L,
-                    availableBalanceCents = 3_420_500_00L,
+                    ledgerBalanceCents = 0L,
+                    availableBalanceCents = 0L,
                     isExternal = true,
                     externalProvider = "JP Morgan Chase Commercial API"
-                ),
-                BankingAccount(
-                    id = "ACC_GARCIA_ROYALTY",
-                    entityId = "ENTITY_GARCIA_SOUNDS",
-                    accountName = "Garcia Sounds Royalty Pool",
-                    accountNumberMask = "••••7301",
-                    routingNumberMask = "••••0210",
-                    accountType = "REVENUE_COLLECTION",
-                    ledgerBalanceCents = 890_250_00L,
-                    availableBalanceCents = 890_250_00L,
-                    isExternal = false
-                ),
-                BankingAccount(
-                    id = "ACC_CAPITAL_LENDING_VAULT",
-                    entityId = "ENTITY_ANIKA_CAPITAL",
-                    accountName = "ANIKA Capital Lending Facility",
-                    accountNumberMask = "••••5520",
-                    routingNumberMask = "••••0910",
-                    accountType = "ESCROW",
-                    ledgerBalanceCents = 24_750_000_00L,
-                    availableBalanceCents = 24_750_000_00L,
-                    isExternal = true,
-                    externalProvider = "Goldman Sachs Institutional Rail"
                 )
             )
             dao.insertAccounts(accounts)
+
+            val realMarketSummary = RealMarketSummary(
+                settledUsd = 0.0,
+                storeOrdersCount = 0,
+                externalRealizedProfitUsd = 0.0,
+                totalTokensCount = 334,
+                totalMarketCapUsd = 8977.97,
+                activeStoreProducts = 30,
+                draftStoreProducts = 3,
+                storefrontName = "ANIKA INC Admin-only"
+            )
+            dao.insertRealMarketSummary(realMarketSummary)
+
+            val zoraTokens = listOf(
+                ZoraRealToken(1, "TRUST ACCOUNT DASHBOARD - META TRUST ACCOUNT DETAILS", 12, 317.78, 25.04, "https://zora.co/base/0x1", "https://basescan.org/token/0x1"),
+                ZoraRealToken(2, "Anika", 12, 50.82, 0.13, "https://zora.co/base/0x2", "https://basescan.org/token/0x2"),
+                ZoraRealToken(3, "Satoshi Nakamoto (Pseudonymous individual/entity)", 8, 100.17, 0.01, "https://zora.co/base/0x3", "https://basescan.org/token/0x3"),
+                ZoraRealToken(4, "Ai anika", 9, 52.07, 0.19, "https://zora.co/base/0x4", "https://basescan.org/token/0x4"),
+                ZoraRealToken(5, "Anika ai", 9, 47.40, 0.07, "https://zora.co/base/0x5", "https://basescan.org/token/0x5"),
+                ZoraRealToken(6, "Journal of Extreme Environmental Simulations Volume 12", 5, 115.33, 0.24, "https://zora.co/base/0x6", "https://basescan.org/token/0x6"),
+                ZoraRealToken(7, "Multi-Chain Deployment: PromissoryNoteNFT", 7, 44.99, 0.00, "https://zora.co/base/0x7", "https://basescan.org/token/0x7"),
+                ZoraRealToken(8, "NFTPON", 5, 62.62, 12.29, "https://zora.co/base/0x8", "https://basescan.org/token/0x8"),
+                ZoraRealToken(9, "Dead president", 5, 80.31, 0.07, "https://zora.co/base/0x9", "https://basescan.org/token/0x9"),
+                ZoraRealToken(10, "Anika ai", 6, 47.30, 0.00, "https://zora.co/base/0x10", "https://basescan.org/token/0x10"),
+                ZoraRealToken(11, "NFTCOLLECTION", 6, 47.30, 0.00, "https://zora.co/base/0x11", "https://basescan.org/token/0x11"),
+                ZoraRealToken(12, "Anika ai", 5, 69.48, 0.03, "https://zora.co/base/0x12", "https://basescan.org/token/0x12"),
+                ZoraRealToken(13, "Smart Contract Code: PromissoryNoteNFT.sol", 5, 63.71, 0.05, "https://zora.co/base/0x13", "https://basescan.org/token/0x13"),
+                ZoraRealToken(14, "YA", 5, 53.63, 0.82, "https://zora.co/base/0x14", "https://basescan.org/token/0x14"),
+                ZoraRealToken(15, "MISTER ROTHSCHILD'S SIGNATURE /s/ Mister Rothschild", 6, 29.87, 0.00, "https://zora.co/base/0x15", "https://basescan.org/token/0x15"),
+                ZoraRealToken(16, "NFTPORN", 5, 47.60, 1.12, "https://zora.co/base/0x16", "https://basescan.org/token/0x16"),
+                ZoraRealToken(17, "ANIKA AI", 6, 23.81, 0.00, "https://zora.co/base/0x17", "https://basescan.org/token/0x17"),
+                ZoraRealToken(18, "HI", 5, 47.66, 0.01, "https://zora.co/base/0x18", "https://basescan.org/token/0x18"),
+                ZoraRealToken(19, "HI", 5, 47.40, 0.07, "https://zora.co/base/0x19", "https://basescan.org/token/0x19"),
+                ZoraRealToken(20, "YA", 5, 47.41, 0.01, "https://zora.co/base/0x20", "https://basescan.org/token/0x20"),
+                ZoraRealToken(21, "HI", 5, 47.31, 0.00, "https://zora.co/base/0x21", "https://basescan.org/token/0x21"),
+                ZoraRealToken(22, "META AGREEMENT DOCUMENT COLLABORATION AND INTEGRATION", 6, 21.01, 0.00, "https://zora.co/base/0x22", "https://basescan.org/token/0x22"),
+                ZoraRealToken(23, "https://meta.ai/share/ip3TwV03WEQ", 5, 45.05, 0.00, "https://zora.co/base/0x23", "https://basescan.org/token/0x23"),
+                ZoraRealToken(24, "Electric Lamborghini", 5, 44.71, 0.00, "https://zora.co/base/0x24", "https://basescan.org/token/0x24"),
+                ZoraRealToken(25, "https://359564f5-3737-4786-b323-85748709b1d8-00-17yqom2s6pwv", 5, 40.96, 0.00, "https://zora.co/base/0x25", "https://basescan.org/token/0x25")
+            )
+            dao.insertZoraRealTokens(zoraTokens)
+
+            val licensingTiers = listOf(
+                StoreLicensingTier("tier_song", "Song / Sync Licensing", 10000.0, "Full sync rights for commercial media, streaming, and synchronized releases."),
+                StoreLicensingTier("tier_episode", "Episode Licensing", 25000.0, "Exclusive broadcast and digital distribution rights per series episode."),
+                StoreLicensingTier("tier_season", "Season Licensing", 500000.0, "Full multi-episode seasonal syndication and commercial catalog rights.")
+            )
+            dao.insertLicensingTiers(licensingTiers)
+
+            val techIntegrations = listOf(
+                TechIntegrationModule("tech_suno", "Suno AI Music & Stems", "CONNECTED_ACTIVE", "AI music generation, stem extraction, and high-fidelity frequency mastering.", "30 production tracks active"),
+                TechIntegrationModule("tech_spotify", "Spotify Distribution", "CONNECTED_ACTIVE", "Global streaming distribution, release tracking, and royalty analytics.", "Stream tracking live"),
+                TechIntegrationModule("tech_jumpstr", "JumpStr Growth Automation", "CONNECTED_ACTIVE", "Marketing automation, scaling workflows, and audience engagement pipelines.", "Workflow automation active")
+            )
+            dao.insertTechIntegrations(techIntegrations)
+
+            val stagedPosts = listOf(
+                StagedOutreachPost("post_01", "Suno", "New AI-generated orchestral master track release staged for distribution.", "STAGED_AWAITING_LEONARD_APPROVAL", System.currentTimeMillis()),
+                StagedOutreachPost("post_02", "Spotify", "Global release album metadata and cover art package staged for syndication.", "STAGED_AWAITING_LEONARD_APPROVAL", System.currentTimeMillis()),
+                StagedOutreachPost("post_03", "Zora", "New Zora pool liquidity pairing and creator drop staged for Base Mainnet.", "STAGED_AWAITING_LEONARD_APPROVAL", System.currentTimeMillis())
+            )
+            dao.insertStagedOutreachPosts(stagedPosts)
 
             val assets = listOf(
                 IpCollateralAsset(
                     id = "ASSET_GARCIA_MASTER_CATALOG",
                     title = "Garcia Sounds Master Audio & Frequency Vault",
-                    creatorOrOwner = "Leonard G. Garcia / Garcia Sounds",
+                    creatorOrOwner = "leonardg.base.eth / Garcia Sounds LLC",
                     category = "MUSIC_CATALOG",
                     declaredValuationCents = 45_000_000_00L,
                     verifiedValuationCents = 42_500_000_00L,
@@ -171,19 +224,20 @@ abstract class FinOsDatabase : RoomDatabase() {
                     annualRoyaltyCents = 1_850_000_00L
                 ),
                 IpCollateralAsset(
-                    id = "ASSET_FINOS_TRANSACTION_ENGINE",
-                    title = "ANIKA Universal FinOS Patent & Core IP",
-                    creatorOrOwner = "ANIKA INC",
+                    id = "ASSET_PURPLE_MONSTER_VAULT",
+                    title = "PurpleMonsterVault Physical & RWA Collateral Escrow",
+                    creatorOrOwner = "leonardg.base.eth / ANIKA INC",
                     category = "SOFTWARE_IP",
-                    declaredValuationCents = 80_000_000_00L,
-                    verifiedValuationCents = 75_000_000_00L,
-                    tokenContractAddress = "0x8453b3394bE8A51D1488c9B72A4E02bE956C8255",
-                    tokenId = "2",
+                    declaredValuationCents = 12_000_000_00L,
+                    verifiedValuationCents = 11_040_000_00L,
+                    tokenContractAddress = "0x2E85106E70B556bc88dd36131A2650b1bd81dF16",
+                    tokenId = "79",
                     tokenStandard = "ERC721",
                     royaltyBps = 500,
                     isPledged = false,
-                    perfectionStatus = "ATTACHED",
-                    annualRoyaltyCents = 4_200_000_00L
+                    uccFilingNumber = "DE-SOS-2026-118492",
+                    perfectionStatus = "PERFECTED",
+                    annualRoyaltyCents = 550_000_00L
                 ),
                 IpCollateralAsset(
                     id = "ASSET_3D_WORLD_NEO_SEATTLE",
@@ -197,244 +251,221 @@ abstract class FinOsDatabase : RoomDatabase() {
                     tokenStandard = "ERC1155",
                     royaltyBps = 1000,
                     isPledged = false,
-                    perfectionStatus = "UNPERFECTED",
+                    perfectionStatus = "ATTACHED",
                     annualRoyaltyCents = 720_000_00L
                 )
             )
             dao.insertCollateralAssets(assets)
 
-            val uccRecords = listOf(
+            val now = System.currentTimeMillis()
+            val uccFilings = listOf(
                 UccFilingRecord(
-                    id = "UCC_REC_001",
-                    filingNumber = "WA-DOL-2026-992144",
+                    id = "UCC_REC_WA_001",
+                    filingNumber = "WA_DOL-2026-992144",
                     filingType = "UCC_1",
                     debtorName = "Garcia Sounds LLC",
                     securedPartyName = "ANIKA CAPITAL & LENDING LLC",
                     jurisdictionCode = "WA_DOL",
-                    collateralSummary = "Master audio catalog, frequency sound labs, master recordings, streaming license receivables.",
+                    collateralSummary = "Master audio catalog, frequency labs, streaming license receivables, and \$ANIKA Token royalties.",
                     statutoryFeeCents = 2500L,
                     status = "RECORDED",
-                    acknowledgmentReceiptUrl = "https://dol.wa.gov/ucc/verify/WA-DOL-2026-992144"
+                    filingDate = now - 14L * 24 * 3600 * 1000,
+                    lapseDate = now + 5L * 365 * 24 * 3600 * 1000,
+                    acknowledgmentReceiptUrl = "https://fortress.wa.gov/dol/ucc/verify/WA_DOL-2026-992144",
+                    collateralAssetId = "ASSET_GARCIA_MASTER_CATALOG",
+                    ownershipStatus = "VERIFIED",
+                    attachmentStatus = "ATTACHED",
+                    perfectionStatus = "PERFECTED",
+                    priorityStatus = "FIRST_LIEN",
+                    filingAcceptanceStatus = "ACCEPTED",
+                    fundingStatus = "SETTLED",
+                    releaseStatus = "ACTIVE_LIEN",
+                    verificationDigest = "0x7c9a84f2b31e9d4a0812f3c4e5b6a7d8",
+                    onChainAnchorRef = "base:8453:AnikaRWAVerifier:0x7c9a84f2b31e",
+                    lastVerifiedAt = now - 3600_000L
                 ),
                 UccFilingRecord(
-                    id = "UCC_REC_002",
-                    filingNumber = "DE-SOS-2026-118492",
+                    id = "UCC_REC_DE_002",
+                    filingNumber = "DE_SOS-2026-118492",
                     filingType = "UCC_1",
                     debtorName = "IP-LIQUIDATOR VAULT CORP",
-                    securedPartyName = "ANIKA INC",
+                    securedPartyName = "ANIKA INC (Garcia_Treasury_Node)",
                     jurisdictionCode = "DE_SOS",
-                    collateralSummary = "Software patent rights, algorithmic trading execution tools, and tokenized protocol vaults.",
+                    collateralSummary = "PurpleMonsterVault escrow assets, RWA verification rights, and Base L2 smart contract deeds.",
                     statutoryFeeCents = 3500L,
                     status = "RECORDED",
-                    acknowledgmentReceiptUrl = "https://corp.delaware.gov/ucc/DE-SOS-2026-118492"
-                )
-            )
-            dao.insertUccFilings(uccRecords)
-
-            val facilities = listOf(
-                CapitalFacility(
-                    id = "FACILITY_ANIKA_001",
-                    facilityNumber = "AK-CREDIT-2026-01",
-                    borrowerEntity = "GARCIA SOUNDS LLC",
-                    counterpartyName = "Institutional Streaming Syndicate",
-                    facilityType = "IP_BACKED_CREDIT",
-                    principalCents = 15_000_000_00L,
-                    interestRateBps = 650,
-                    disbursedCents = 15_000_000_00L,
-                    repaidCents = 3_750_000_00L,
-                    outstandingCents = 11_250_000_00L,
-                    maturityDate = System.currentTimeMillis() + 365L * 24 * 3600 * 1000,
-                    collateralAssetId = "ASSET_GARCIA_MASTER_CATALOG",
-                    status = "ACTIVE"
-                )
-            )
-            dao.insertFacilities(facilities)
-
-            val repayments = listOf(
-                CapitalRepayment(
-                    id = "REP_001",
-                    facilityId = "FACILITY_ANIKA_001",
-                    installmentNumber = 1,
-                    dueDate = System.currentTimeMillis() - 30L * 24 * 3600 * 1000,
-                    principalDueCents = 1_250_000_00L,
-                    interestDueCents = 81_250_00L,
-                    totalDueCents = 1_331_250_00L,
-                    paidCents = 1_331_250_00L,
-                    status = "PAID",
-                    paidAt = System.currentTimeMillis() - 29L * 24 * 3600 * 1000,
-                    paymentTxId = "TX_INIT_SEED_01"
+                    filingDate = now - 7L * 24 * 3600 * 1000,
+                    lapseDate = now + 5L * 365 * 24 * 3600 * 1000,
+                    acknowledgmentReceiptUrl = "https://icis.corp.delaware.gov/ucc/verify/DE_SOS-2026-118492",
+                    collateralAssetId = "ASSET_PURPLE_MONSTER_VAULT",
+                    ownershipStatus = "VERIFIED",
+                    attachmentStatus = "ATTACHED",
+                    perfectionStatus = "PERFECTED",
+                    priorityStatus = "FIRST_LIEN",
+                    filingAcceptanceStatus = "ACCEPTED",
+                    fundingStatus = "SETTLED",
+                    releaseStatus = "ACTIVE_LIEN",
+                    verificationDigest = "0x3f12b9e840c7a521d6e9b0a1c2d3e4f5",
+                    onChainAnchorRef = "base:8453:AnikaRWAVerifier:0x3f12b9e840c7",
+                    lastVerifiedAt = now - 7200_000L
                 ),
-                CapitalRepayment(
-                    id = "REP_002",
-                    facilityId = "FACILITY_ANIKA_001",
-                    installmentNumber = 2,
-                    dueDate = System.currentTimeMillis() + 30L * 24 * 3600 * 1000,
-                    principalDueCents = 1_250_000_00L,
-                    interestDueCents = 81_250_00L,
-                    totalDueCents = 1_331_250_00L,
-                    paidCents = 0L,
-                    status = "UPCOMING"
+                UccFilingRecord(
+                    id = "UCC_REC_GA_003",
+                    filingNumber = "GA_GSCCCA-2026-441082",
+                    filingType = "UCC_1",
+                    debtorName = "Garcia Sounds LLC (Atlanta Studio Unit)",
+                    securedPartyName = "ANIKA CAPITAL & LENDING LLC",
+                    jurisdictionCode = "GA_GSCCCA",
+                    collateralSummary = "Broadcast sync licenses, studio hardware collateral, and catalog licensing agreements.",
+                    statutoryFeeCents = 2500L,
+                    status = "VALIDATED",
+                    filingDate = now - 2L * 24 * 3600 * 1000,
+                    lapseDate = now + 5L * 365 * 24 * 3600 * 1000,
+                    acknowledgmentReceiptUrl = "",
+                    collateralAssetId = "ASSET_3D_WORLD_NEO_SEATTLE",
+                    ownershipStatus = "VERIFIED",
+                    attachmentStatus = "ATTACHED",
+                    perfectionStatus = "TEMPORARY",
+                    priorityStatus = "FIRST_LIEN",
+                    filingAcceptanceStatus = "PENDING_REVIEW",
+                    fundingStatus = "ESCROW_HELD",
+                    releaseStatus = "ACTIVE_LIEN",
+                    verificationDigest = "0x9182ab44cd71ef092211aa33bb44cc55",
+                    onChainAnchorRef = "base:8453:AnikaRWAVerifier:VALIDATED",
+                    lastVerifiedAt = now - 10800_000L
+                ),
+                UccFilingRecord(
+                    id = "UCC_REC_NY_004",
+                    filingNumber = "NY_DOS-2026-883210-DRF",
+                    filingType = "UCC_1",
+                    debtorName = "ANIKA INC Media Syndicate NY",
+                    securedPartyName = "ANIKA CAPITAL & LENDING LLC",
+                    jurisdictionCode = "NY_DOS",
+                    collateralSummary = "Syndicated streaming rights and Meta Muse animated series season collateral.",
+                    statutoryFeeCents = 4000L,
+                    status = "DRAFT",
+                    filingDate = now - 1L * 24 * 3600 * 1000,
+                    lapseDate = now + 5L * 365 * 24 * 3600 * 1000,
+                    acknowledgmentReceiptUrl = "",
+                    collateralAssetId = "ASSET_3D_WORLD_NEO_SEATTLE",
+                    ownershipStatus = "VERIFIED",
+                    attachmentStatus = "UNATTACHED",
+                    perfectionStatus = "UNPERFECTED",
+                    priorityStatus = "FIRST_LIEN",
+                    filingAcceptanceStatus = "PENDING_REVIEW",
+                    fundingStatus = "UNFUNDED",
+                    releaseStatus = "ACTIVE_LIEN",
+                    verificationDigest = "0x4400de12af9901bc3344dd55ee66ff77",
+                    onChainAnchorRef = "base:8453:AnikaRWAVerifier:STAGED",
+                    lastVerifiedAt = now - 14400_000L
                 )
             )
-            dao.insertRepayments(repayments)
+            dao.insertUccFilings(uccFilings)
 
-            val customers = listOf(
-                CommerceCustomer(
-                    id = "CUST_001",
-                    entityId = "ENTITY_ANIKA_PARENT",
-                    name = "Vanguard Digital Media Group",
-                    email = "licensing@vanguardmedia.com",
-                    tier = "INSTITUTIONAL",
-                    activeSubscriptionsCount = 2,
-                    totalSpendCents = 480_000_00L
+            val adapters = listOf(
+                UccVerificationAdapterEntity(
+                    adapterId = "WA_DOL_UCC_XML",
+                    displayName = "WA DOL B2G XML Gateway",
+                    jurisdictionCode = "WA_DOL",
+                    protocolType = "B2G_XML_HTTPS",
+                    endpointUrl = "https://fortress.wa.gov/dol/ucc/b2g",
+                    authScheme = "SUBSCRIBER_API_KEY",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = true,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 2500L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "B2G XML 2.1 schema validator ready. Bind Subscriber ID & API Key for live state dispatch."
                 ),
-                CommerceCustomer(
-                    id = "CUST_002",
-                    entityId = "ENTITY_GARCIA_SOUNDS",
-                    name = "Columbia Broadcast Systems",
-                    email = "syndication@columbiabroadcast.com",
-                    tier = "ENTERPRISE",
-                    activeSubscriptionsCount = 1,
-                    totalSpendCents = 240_000_00L
+                UccVerificationAdapterEntity(
+                    adapterId = "GA_GSCCCA_UCC_API",
+                    displayName = "GA GSCCCA SOAP 1.1 Web Service",
+                    jurisdictionCode = "GA_GSCCCA",
+                    protocolType = "SOAP_1_1_TLS",
+                    endpointUrl = "https://search.gsccca.org/ucc/webservice",
+                    authScheme = "VENDOR_TOKEN",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = true,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 2500L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "SOAP 1.1 escrow validator ($25.00 statutory fee) ready. Bind Vendor Token for live dispatch."
+                ),
+                UccVerificationAdapterEntity(
+                    adapterId = "NY_DOS_UCC_XML_2025",
+                    displayName = "NY DOS XML 2025 Web Service",
+                    jurisdictionCode = "NY_DOS",
+                    protocolType = "XML_2025_AUTH",
+                    endpointUrl = "https://appext20.dos.ny.gov/ucc_public/ws2025",
+                    authScheme = "DRAWDOWN_BASIC_AUTH",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = false,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 4000L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "NY DOS WS2025 XML submission & receipt verifier ready. Debtor search disabled per WS2025 spec."
+                ),
+                UccVerificationAdapterEntity(
+                    adapterId = "DE_SOS_UCC_DIRECT",
+                    displayName = "DE SOS Division of Corporations",
+                    jurisdictionCode = "DE_SOS",
+                    protocolType = "SOS_DIRECT_API",
+                    endpointUrl = "https://icis.corp.delaware.gov/ucc/api",
+                    authScheme = "ENTITY_CERT",
+                    credentialStatus = "CONFIGURATION_REQUIRED",
+                    supportsFilingSubmission = true,
+                    supportsDebtorSearch = true,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 3500L,
+                    lastHealthStatus = "STANDBY_CONFIG_REQUIRED",
+                    lastDiagnosticMessage = "UCC § 9-307(e) corporate domicile validator ready. Bind Submitter Account for live dispatch."
+                ),
+                UccVerificationAdapterEntity(
+                    adapterId = "BASE_RWA_VERIFIER",
+                    displayName = "Base L2 AnikaRWAVerifier (Read-Only RPC)",
+                    jurisdictionCode = "BASE_8453",
+                    protocolType = "JSON_RPC_READONLY",
+                    endpointUrl = "https://mainnet.base.org",
+                    authScheme = "READ_ONLY_RPC",
+                    credentialStatus = "READ_ONLY_ACTIVE",
+                    supportsFilingSubmission = false,
+                    supportsDebtorSearch = false,
+                    supportsReceiptVerification = true,
+                    statutoryFeeCents = 0L,
+                    lastHealthStatus = "RPC_ONLINE",
+                    lastDiagnosticMessage = "Read-Only RPC (eth_blockNumber / eth_getBalance) bound to leonardg.base.eth. Write Gate enforced."
                 )
             )
-            dao.insertCustomers(customers)
+            dao.insertUccAdapters(adapters)
 
-            val subs = listOf(
-                CommerceSubscription(
-                    id = "SUB_001",
-                    customerId = "CUST_001",
-                    entityId = "ENTITY_ANIKA_PARENT",
-                    planName = "FinOS Institutional API & Base Mainnet Node Access",
-                    billingInterval = "MONTHLY",
-                    amountCents = 25_000_00L,
-                    status = "ACTIVE"
+            val initialVerificationLogs = listOf(
+                UccVerificationLogEntity(
+                    id = "VLOG_SEED_001",
+                    filingNumber = "WA_DOL-2026-992144",
+                    adapterId = "BASE_RWA_VERIFIER",
+                    jurisdictionCode = "BASE_8453",
+                    actionType = "ONCHAIN_ANCHOR_CHECK",
+                    resultStatus = "VERIFIED",
+                    signatureOrDigest = "0x7c9a84f2b31e9d4a0812f3c4e5b6a7d8",
+                    details = "AnikaRWAVerifier & PurpleMonsterVault collateral perfection verified under 40% LTV guardrail.",
+                    timestamp = now - 3600_000L
                 ),
-                CommerceSubscription(
-                    id = "SUB_002",
-                    customerId = "CUST_002",
-                    entityId = "ENTITY_GARCIA_SOUNDS",
-                    planName = "Garcia Sounds Broadcast Sync License - Unlimited",
-                    billingInterval = "ANNUAL",
-                    amountCents = 120_000_00L,
-                    status = "ACTIVE"
+                UccVerificationLogEntity(
+                    id = "VLOG_SEED_002",
+                    filingNumber = "GA_GSCCCA-2026-441082",
+                    adapterId = "GA_GSCCCA_UCC_API",
+                    jurisdictionCode = "GA_GSCCCA",
+                    actionType = "STATE_TRANSITION",
+                    resultStatus = "PASSED",
+                    signatureOrDigest = "0x9182ab44cd71ef092211aa33bb44cc55",
+                    details = "GSCCCA SOAP 1.1 schema validated ($25.00 statutory fee). Staged for Write-Gate recording approval.",
+                    timestamp = now - 7200_000L
                 )
             )
-            dao.insertSubscriptions(subs)
-
-            val invoices = listOf(
-                CommerceInvoice(
-                    id = "INV_001",
-                    subscriptionId = "SUB_001",
-                    customerId = "CUST_001",
-                    customerName = "Vanguard Digital Media Group",
-                    invoiceNumber = "INV-2026-0891",
-                    amountDueCents = 25_000_00L,
-                    amountPaidCents = 25_000_00L,
-                    status = "PAID",
-                    paidDate = System.currentTimeMillis() - 5L * 24 * 3600 * 1000,
-                    revenueRecognized = true,
-                    recognizedAt = System.currentTimeMillis() - 5L * 24 * 3600 * 1000
-                ),
-                CommerceInvoice(
-                    id = "INV_002",
-                    subscriptionId = "SUB_001",
-                    customerId = "CUST_001",
-                    customerName = "Vanguard Digital Media Group",
-                    invoiceNumber = "INV-2026-0944",
-                    amountDueCents = 25_000_00L,
-                    amountPaidCents = 0L,
-                    status = "ISSUED"
-                )
-            )
-            dao.insertInvoices(invoices)
-
-            val txs = listOf(
-                UniversalTransaction(
-                    id = "TX_INIT_SEED_01",
-                    txHash = "0x8453a9f82164b38d39e248b1049281a9f381c62981048102a94819d4810291a1",
-                    originatingEntityId = "ENTITY_GARCIA_SOUNDS",
-                    counterparty = "ANIKA CAPITAL & LENDING LLC",
-                    category = "CAPITAL_REPAYMENT",
-                    amountCents = 1_331_250_00L,
-                    authType = "FOUNDER_MFA",
-                    executionProvider = "ANIKA_INTERNAL_ENGINE",
-                    executionReference = "REP_001",
-                    settlementStatus = "RECONCILED",
-                    notes = "Installment #1 paid for AK-CREDIT-2026-01"
-                ),
-                UniversalTransaction(
-                    id = "TX_INIT_SEED_02",
-                    txHash = "0x8453b7194821a8f0923847192847109283740192837401928374019283740192",
-                    originatingEntityId = "ENTITY_ANIKA_PARENT",
-                    counterparty = "Vanguard Digital Media Group",
-                    category = "COMMERCE_BILLING",
-                    amountCents = 25_000_00L,
-                    authType = "SYSTEM_AUTOMATED",
-                    executionProvider = "JP Morgan Chase Commercial API",
-                    executionReference = "INV_001",
-                    settlementStatus = "SETTLED",
-                    notes = "Monthly FinOS SaaS subscription auto-collection"
-                )
-            )
-            dao.insertTransactions(txs)
-
-            val ledgerEntries = listOf(
-                GeneralLedgerEntry(
-                    id = "GL_001",
-                    txId = "TX_INIT_SEED_01",
-                    entryNumber = 1,
-                    accountCode = "1010-CASH",
-                    accountName = "ANIKA Capital Lending Facility (GS)",
-                    debitCents = 1_331_250_00L,
-                    creditCents = 0L,
-                    entityId = "ENTITY_ANIKA_CAPITAL",
-                    description = "Cash received for loan repayment"
-                ),
-                GeneralLedgerEntry(
-                    id = "GL_002",
-                    txId = "TX_INIT_SEED_01",
-                    entryNumber = 2,
-                    accountCode = "1300-LOANS_RECEIVABLE",
-                    accountName = "Notes Receivable - Garcia Sounds",
-                    debitCents = 0L,
-                    creditCents = 1_250_000_00L,
-                    entityId = "ENTITY_ANIKA_CAPITAL",
-                    description = "Principal reduction"
-                ),
-                GeneralLedgerEntry(
-                    id = "GL_003",
-                    txId = "TX_INIT_SEED_01",
-                    entryNumber = 3,
-                    accountCode = "4020-INTEREST_INCOME",
-                    accountName = "Interest Revenue on IP Collateral",
-                    debitCents = 0L,
-                    creditCents = 81_250_00L,
-                    entityId = "ENTITY_ANIKA_CAPITAL",
-                    description = "Interest revenue recognized"
-                )
-            )
-            dao.insertLedgerEntries(ledgerEntries)
-
-            val logs = listOf(
-                MetaMuseAgentLog(
-                    id = "LOG_001",
-                    agentName = "META_MUSE_FINOS_COORDINATOR",
-                    operationType = "TREASURY_REBALANCE",
-                    summary = "Autonomous liquidity monitor confirmed 100% solvency across all 4 entity vaults.",
-                    decision = "APPROVED",
-                    confidenceScore = 0.99f
-                ),
-                MetaMuseAgentLog(
-                    id = "LOG_002",
-                    agentName = "META_MUSE_UCC_PERFECTION",
-                    operationType = "COLLATERAL_VALUATION",
-                    summary = "Verified WA-DOL-2026-992144 perfection standing with Washington DOL Article 9 office.",
-                    decision = "APPROVED",
-                    confidenceScore = 1.0f
-                )
-            )
-            dao.insertAgentLogs(logs)
+            dao.insertUccVerificationLogs(initialVerificationLogs)
         }
     }
 }

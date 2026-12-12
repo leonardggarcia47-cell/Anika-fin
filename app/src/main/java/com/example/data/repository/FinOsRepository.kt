@@ -12,6 +12,8 @@ import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
 import com.example.data.model.UccFilingRecord
+import com.example.data.model.UccVerificationAdapterEntity
+import com.example.data.model.UccVerificationLogEntity
 import com.example.data.model.UniversalTransaction
 import com.example.engine.BankingAndTreasuryEngine
 import com.example.engine.BaseBlockchainTokenizationEngine
@@ -21,18 +23,24 @@ import com.example.engine.DoubleEntryAccountingEngine
 import com.example.engine.MetaMuseOrchestrator
 import com.example.engine.UccArticle9Engine
 import com.example.engine.UniversalTransactionEngine
+import com.example.ucc.UccCredentialSessionStore
+import com.example.ucc.UccVerificationAdapterRegistry
 import kotlinx.coroutines.flow.Flow
+import java.util.concurrent.atomic.AtomicLong
 
 class FinOsRepository(
     val dao: FinOsDao
 ) {
+    private val activeBaseChainId = AtomicLong(8453L)
+
+    val adapterRegistry = UccVerificationAdapterRegistry { activeBaseChainId.get() }
     val transactionEngine = UniversalTransactionEngine(dao)
     val bankingEngine = BankingAndTreasuryEngine(dao, transactionEngine)
     val accountingEngine = DoubleEntryAccountingEngine()
     val commerceEngine = CommerceRevenueEngine(dao, transactionEngine)
     val capitalEngine = CapitalFinancingEngine(dao, transactionEngine)
     val blockchainEngine = BaseBlockchainTokenizationEngine(dao, transactionEngine)
-    val uccEngine = UccArticle9Engine(dao, transactionEngine)
+    val uccEngine = UccArticle9Engine(dao, transactionEngine, adapterRegistry)
     val museOrchestrator = MetaMuseOrchestrator(dao, accountingEngine)
     val flipVaultEngine = com.example.engine.FlipSecretVaultEngine(dao)
     val tradingEngine = com.example.engine.AgenticTradingDeskEngine(dao, transactionEngine)
@@ -49,7 +57,18 @@ class FinOsRepository(
     val allRepayments: Flow<List<CapitalRepayment>> = dao.getAllRepayments()
     val allCollateralAssets: Flow<List<IpCollateralAsset>> = dao.getAllCollateralAssets()
     val allUccFilings: Flow<List<UccFilingRecord>> = dao.getAllUccFilings()
+    val allUccAdapters: Flow<List<UccVerificationAdapterEntity>> = dao.getAllUccAdapters()
+    val allUccVerificationLogs: Flow<List<UccVerificationLogEntity>> = dao.getAllUccVerificationLogs()
     val allAgentLogs: Flow<List<MetaMuseAgentLog>> = dao.getAllAgentLogs()
+    val realMarketSummary = dao.getRealMarketSummary()
+    val allZoraRealTokens = dao.getAllZoraRealTokens()
+    val allLicensingTiers = dao.getAllLicensingTiers()
+    val allTechIntegrations = dao.getAllTechIntegrations()
+    val allStagedOutreachPosts = dao.getAllStagedOutreachPosts()
+
+    fun setTargetBaseChain(chainId: Long) {
+        activeBaseChainId.set(if (chainId == 84532L) 84532L else 8453L)
+    }
 
     suspend fun transferFunds(
         sourceAccountId: String,
@@ -98,6 +117,56 @@ class FinOsRepository(
         debtorName: String,
         debtorState: String
     ) = uccEngine.fileUcc1FinancingStatement(asset, debtorName, debtorState)
+
+    suspend fun createDraftUccFiling(
+        asset: IpCollateralAsset,
+        debtorName: String,
+        debtorState: String,
+        filingType: String = "UCC_1"
+    ) = uccEngine.createDraftFiling(asset, debtorName, debtorState, filingType)
+
+    suspend fun validateUccFilingWithAdapter(filing: UccFilingRecord) =
+        uccEngine.validateFilingWithAdapter(filing)
+
+    suspend fun recordApprovedUccFiling(filing: UccFilingRecord) =
+        uccEngine.recordApprovedFiling(filing)
+
+    suspend fun fileUcc3AmendmentOrContinuation(
+        originalFiling: UccFilingRecord,
+        isContinuation: Boolean,
+        amendmentSummary: String = ""
+    ) = uccEngine.fileUcc3AmendmentOrContinuation(originalFiling, isContinuation, amendmentSummary)
+
+    suspend fun fileUcc3Termination(
+        originalFiling: UccFilingRecord
+    ) = uccEngine.fileUcc3Termination(
+        originalFilingNumber = originalFiling.filingNumber,
+        debtorName = originalFiling.debtorName,
+        jurisdiction = originalFiling.jurisdictionCode,
+        originalFilingId = originalFiling.id
+    )
+
+    suspend fun verifyUccFilingWithAdapters(filing: UccFilingRecord) =
+        uccEngine.verifyFilingWithAdapters(filing)
+
+    suspend fun checkUccAdapterConnection(adapterId: String) =
+        uccEngine.checkAdapterConnection(adapterId)
+
+    suspend fun bindAdapterCredentials(adapterId: String, primaryId: String, secretToken: String) {
+        UccCredentialSessionStore.setCredentials(adapterId, primaryId, secretToken)
+        uccEngine.checkAdapterConnection(adapterId)
+    }
+
+    suspend fun clearAdapterCredentials(adapterId: String) {
+        UccCredentialSessionStore.clearCredentials(adapterId)
+        uccEngine.checkAdapterConnection(adapterId)
+    }
+
+    suspend fun updateUccSevenStateField(
+        filing: UccFilingRecord,
+        fieldKey: String,
+        newValue: String
+    ) = uccEngine.updateSevenStateField(filing, fieldKey, newValue)
 
     suspend fun runFullSystemAudit(
         entries: List<GeneralLedgerEntry>,

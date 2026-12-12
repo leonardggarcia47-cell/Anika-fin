@@ -193,7 +193,7 @@ data class IpCollateralAsset(
 )
 
 /**
- * UCC Article 9 Financing Statements (UCC-1 / UCC-3)
+ * UCC Article 9 Financing Statements (UCC-1 / UCC-3) with Multi-State & 7-State Tracking
  */
 @Entity(tableName = "ucc_filing_records")
 data class UccFilingRecord(
@@ -205,10 +205,22 @@ data class UccFilingRecord(
     val jurisdictionCode: String, // "WA_DOL", "GA_GSCCCA", "NY_DOS", "DE_SOS"
     val collateralSummary: String,
     val statutoryFeeCents: Long = 2500L, // $25.00
-    val status: String = "RECORDED", // "DRAFT", "SUBMITTED", "RECORDED", "TERMINATED"
+    val status: String = "RECORDED", // "DRAFT", "VALIDATED", "SUBMITTED", "RECORDED", "AMENDED", "LAPSED", "TERMINATED"
     val filingDate: Long = System.currentTimeMillis(),
     val lapseDate: Long = System.currentTimeMillis() + 5L * 365 * 24 * 3600 * 1000, // 5-year statutory period
-    val acknowledgmentReceiptUrl: String = ""
+    val acknowledgmentReceiptUrl: String = "",
+    val collateralAssetId: String = "",
+    // 7-State UCC Article 9 Perfection Matrix
+    val ownershipStatus: String = "VERIFIED", // "VERIFIED", "PENDING", "DISPUTED"
+    val attachmentStatus: String = "ATTACHED", // "ATTACHED", "UNATTACHED"
+    val perfectionStatus: String = "PERFECTED", // "PERFECTED", "TEMPORARY", "UNPERFECTED", "RELEASED"
+    val priorityStatus: String = "FIRST_LIEN", // "FIRST_LIEN", "JUNIOR", "SUBORDINATED"
+    val filingAcceptanceStatus: String = "ACCEPTED", // "ACCEPTED", "PENDING_REVIEW", "REJECTED"
+    val fundingStatus: String = "SETTLED", // "SETTLED", "ESCROW_HELD", "UNFUNDED"
+    val releaseStatus: String = "ACTIVE_LIEN", // "ACTIVE_LIEN", "PARTIAL_RELEASE", "TERMINATED"
+    val verificationDigest: String = "",
+    val onChainAnchorRef: String = "",
+    val lastVerifiedAt: Long? = null
 )
 
 /**

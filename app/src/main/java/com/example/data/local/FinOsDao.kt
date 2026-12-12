@@ -15,8 +15,15 @@ import com.example.data.model.CommerceSubscription
 import com.example.data.model.GeneralLedgerEntry
 import com.example.data.model.IpCollateralAsset
 import com.example.data.model.MetaMuseAgentLog
+import com.example.data.model.RealMarketSummary
+import com.example.data.model.StagedOutreachPost
+import com.example.data.model.StoreLicensingTier
+import com.example.data.model.TechIntegrationModule
 import com.example.data.model.UccFilingRecord
+import com.example.data.model.UccVerificationAdapterEntity
+import com.example.data.model.UccVerificationLogEntity
 import com.example.data.model.UniversalTransaction
+import com.example.data.model.ZoraRealToken
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -152,15 +159,42 @@ interface FinOsDao {
     @Update
     suspend fun updateCollateralAsset(asset: IpCollateralAsset)
 
-    // --- UCC Filings ---
+    // --- UCC Filings, Adapters & Verification Logs ---
     @Query("SELECT * FROM ucc_filing_records ORDER BY filingDate DESC")
     fun getAllUccFilings(): Flow<List<UccFilingRecord>>
+
+    @Query("SELECT * FROM ucc_filing_records WHERE id = :id LIMIT 1")
+    suspend fun getUccFilingById(id: String): UccFilingRecord?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUccFiling(record: UccFilingRecord)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUccFilings(records: List<UccFilingRecord>)
+
+    @Update
+    suspend fun updateUccFiling(record: UccFilingRecord)
+
+    @Query("SELECT * FROM ucc_verification_adapters ORDER BY jurisdictionCode ASC")
+    fun getAllUccAdapters(): Flow<List<UccVerificationAdapterEntity>>
+
+    @Query("SELECT * FROM ucc_verification_adapters WHERE adapterId = :adapterId LIMIT 1")
+    suspend fun getUccAdapterById(adapterId: String): UccVerificationAdapterEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUccAdapters(adapters: List<UccVerificationAdapterEntity>)
+
+    @Update
+    suspend fun updateUccAdapter(adapter: UccVerificationAdapterEntity)
+
+    @Query("SELECT * FROM ucc_verification_logs ORDER BY timestamp DESC")
+    fun getAllUccVerificationLogs(): Flow<List<UccVerificationLogEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUccVerificationLog(log: UccVerificationLogEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertUccVerificationLogs(logs: List<UccVerificationLogEntity>)
 
     // --- META MUSE Logs ---
     @Query("SELECT * FROM meta_muse_agent_logs ORDER BY timestamp DESC")
@@ -171,4 +205,35 @@ interface FinOsDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAgentLogs(logs: List<MetaMuseAgentLog>)
+
+    // --- Real Market & Tech Integrations ---
+    @Query("SELECT * FROM real_market_summary LIMIT 1")
+    fun getRealMarketSummary(): Flow<RealMarketSummary?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRealMarketSummary(summary: RealMarketSummary)
+
+    @Query("SELECT * FROM zora_real_tokens ORDER BY rank ASC")
+    fun getAllZoraRealTokens(): Flow<List<ZoraRealToken>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertZoraRealTokens(tokens: List<ZoraRealToken>)
+
+    @Query("SELECT * FROM store_licensing_tiers ORDER BY priceUsd DESC")
+    fun getAllLicensingTiers(): Flow<List<StoreLicensingTier>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLicensingTiers(tiers: List<StoreLicensingTier>)
+
+    @Query("SELECT * FROM tech_integrations")
+    fun getAllTechIntegrations(): Flow<List<TechIntegrationModule>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTechIntegrations(modules: List<TechIntegrationModule>)
+
+    @Query("SELECT * FROM staged_outreach_posts ORDER BY createdAt DESC")
+    fun getAllStagedOutreachPosts(): Flow<List<StagedOutreachPost>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertStagedOutreachPosts(posts: List<StagedOutreachPost>)
 }
