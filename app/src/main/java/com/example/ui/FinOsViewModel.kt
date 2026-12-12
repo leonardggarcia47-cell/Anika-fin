@@ -55,6 +55,15 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
     private val _founderMfaActive = MutableStateFlow(false)
     val founderMfaActive: StateFlow<Boolean> = _founderMfaActive.asStateFlow()
 
+    private val _vaultShardState = MutableStateFlow(repository.getVaultShardState())
+    val vaultShardState: StateFlow<com.example.engine.FlipSecretVaultEngine.VaultShardState> = _vaultShardState.asStateFlow()
+
+    private val _isDecoyMode = MutableStateFlow(repository.isDecoyMode())
+    val isDecoyMode: StateFlow<Boolean> = _isDecoyMode.asStateFlow()
+
+    private val _stealthAddressResult = MutableStateFlow<com.example.engine.FlipSecretVaultEngine.StealthAddressResult?>(null)
+    val stealthAddressResult: StateFlow<com.example.engine.FlipSecretVaultEngine.StealthAddressResult?> = _stealthAddressResult.asStateFlow()
+
     // Data streams
     val entities: StateFlow<List<BusinessEntity>> = repository.allEntities.stateIn(
         viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList()
@@ -230,5 +239,32 @@ class FinOsViewModel(application: Application) : AndroidViewModel(application) {
 
     fun computeFinancialStatements(): DoubleEntryAccountingEngine.FinancialStatements {
         return repository.accountingEngine.computeFinancialStatements(ledgerEntries.value)
+    }
+
+    fun executeSecretFlip(walletLabel: String) {
+        viewModelScope.launch {
+            val result = repository.executeSecretFlip(walletLabel)
+            _vaultShardState.value = repository.getVaultShardState()
+            _statusMessage.value = result.message
+        }
+    }
+
+    fun generateStealthAddress(masterWalletAddress: String) {
+        val stealth = repository.generateStealthAddress(masterWalletAddress)
+        _stealthAddressResult.value = stealth
+        _statusMessage.value = "New ERC-5564 Base Stealth Address derived: ${stealth.stealthAddress.take(12)}..."
+    }
+
+    fun clearStealthAddress() {
+        _stealthAddressResult.value = null
+    }
+
+    fun toggleDecoyMode() {
+        viewModelScope.launch {
+            val decoy = repository.toggleDecoyMode()
+            _isDecoyMode.value = decoy
+            _vaultShardState.value = repository.getVaultShardState()
+            _statusMessage.value = if (decoy) "Decoy Mode Active: High-net-worth vaults obfuscated." else "Sovereign Mode Restored: Full vault access unlocked."
+        }
     }
 }

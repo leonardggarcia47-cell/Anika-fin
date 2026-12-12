@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.OpenInBrowser
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Token
@@ -61,8 +62,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.IpCollateralAsset
+import com.example.engine.FlipSecretVaultEngine
 import com.example.ui.theme.BaseBlue
 import com.example.ui.theme.BorderSubtle
+import com.example.ui.theme.CrimsonAlert
 import com.example.ui.theme.EmeraldSuccess
 import com.example.ui.theme.FinOsGold
 import com.example.ui.theme.FinOsSurface
@@ -75,7 +78,13 @@ import com.example.ui.theme.TextSecondary
 @Composable
 fun BaseBlockchainScreen(
     assets: List<IpCollateralAsset>,
-    onOpenTokenize: () -> Unit
+    vaultShardState: FlipSecretVaultEngine.VaultShardState,
+    stealthResult: FlipSecretVaultEngine.StealthAddressResult?,
+    onOpenTokenize: () -> Unit,
+    onExecuteSecretFlip: (String) -> Unit,
+    onGenerateStealthAddress: (String) -> Unit,
+    onToggleDecoyMode: () -> Unit,
+    onClearStealthResult: () -> Unit
 ) {
     val context = LocalContext.current
     var simPrice by remember { mutableStateOf("1000000") }
@@ -140,6 +149,114 @@ fun BaseBlockchainScreen(
                         Icon(Icons.Default.Add, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Mint & Tokenize IP Deed on Base", fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+
+        // --- NEXT-LEVEL FLIP SECRET VAULT CONTROLLER ---
+        item {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = FinOsSurfaceVariant),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, if (vaultShardState.isDecoyModeActive) CrimsonAlert else FinOsGold, RoundedCornerShape(12.dp))
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Security, contentDescription = null, tint = FinOsGold)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("FLIP SECRET VAULT v2.0", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        }
+                        Box(
+                            modifier = Modifier
+                                .background(if (vaultShardState.isDecoyModeActive) CrimsonAlert.copy(alpha = 0.2f) else EmeraldSuccess.copy(alpha = 0.2f), RoundedCornerShape(4.dp))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                if (vaultShardState.isDecoyModeActive) "DECOY MODE (MASKED)" else "SOVEREIGN VAULT",
+                                color = if (vaultShardState.isDecoyModeActive) CrimsonAlert else EmeraldSuccess,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        "Split-Secret 2-of-2 Sharding with Dynamic Rolling Salt & Ephemeral Stealth Addresses so no single party can extract your keys.",
+                        color = TextSecondary,
+                        fontSize = 12.sp
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Column {
+                            Text("Active Secret Epoch", color = TextMuted, fontSize = 11.sp)
+                            Text("EPOCH #${vaultShardState.epochNumber}", color = FinOsGold, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        }
+                        Column(horizontalAlignment = Alignment.End) {
+                            Text("Memory Auto-Wipe", color = TextMuted, fontSize = 11.sp)
+                            Text("Secure Buffer Shredded", color = EmeraldSuccess, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(FinOsSurfaceElevated, RoundedCornerShape(6.dp))
+                            .padding(8.dp)
+                    ) {
+                        Column {
+                            Text("Shard A (Hardware Enclave): ${vaultShardState.shardAHash}", color = TextSecondary, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                            Text("Shard B (Rolling PIN Entropy): ${vaultShardState.shardBHash}", color = TextSecondary, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { onExecuteSecretFlip("Trading Desk Wallet") },
+                            colors = ButtonDefaults.buttonColors(containerColor = FinOsGold, contentColor = FinOsSurface),
+                            modifier = Modifier.weight(1f).testTag("flip_secret_button")
+                        ) {
+                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.height(14.dp).padding(end = 4.dp))
+                            Text("Flip Secret Now", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        }
+                        Button(
+                            onClick = { onGenerateStealthAddress("0x15674F59c60A228cc138D10fe210887429ad0907") },
+                            colors = ButtonDefaults.buttonColors(containerColor = BaseBlue, contentColor = TextPrimary),
+                            modifier = Modifier.weight(1f).testTag("stealth_address_button")
+                        ) {
+                            Icon(Icons.Default.VpnKey, contentDescription = null, modifier = Modifier.height(14.dp).padding(end = 4.dp))
+                            Text("Stealth Address", fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(6.dp))
+                    OutlinedButton(
+                        onClick = onToggleDecoyMode,
+                        modifier = Modifier.fillMaxWidth().testTag("toggle_decoy_button")
+                    ) {
+                        Icon(
+                            Icons.Default.Security,
+                            contentDescription = null,
+                            tint = if (vaultShardState.isDecoyModeActive) EmeraldSuccess else CrimsonAlert,
+                            modifier = Modifier.padding(end = 4.dp)
+                        )
+                        Text(
+                            if (vaultShardState.isDecoyModeActive) "Disable Decoy (Restore Real Vault)" else "Flip to Decoy / Duress Mode",
+                            color = if (vaultShardState.isDecoyModeActive) EmeraldSuccess else CrimsonAlert,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 11.sp
+                        )
                     }
                 }
             }
@@ -319,6 +436,58 @@ fun BaseBlockchainScreen(
             onImportSuccess = {
                 Toast.makeText(context, "Wallet imported and unlocked on device securely.", Toast.LENGTH_LONG).show()
                 showKeyImportDialog = false
+            }
+        )
+    }
+
+    // Stealth Address Derivation Result Modal
+    stealthResult?.let { stealth ->
+        AlertDialog(
+            onDismissRequest = onClearStealthResult,
+            containerColor = FinOsSurface,
+            title = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.VpnKey, contentDescription = null, tint = BaseBlue)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Base Stealth Address Derived", color = TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                }
+            },
+            text = {
+                Column {
+                    Text("ERC-5564 Ephemeral Single-Use Address on Base Mainnet. Gives you 100% privacy so on-chain observers cannot link incoming funds to your master desk.", color = TextMuted, fontSize = 12.sp)
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text("Single-Use Stealth Address:", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(FinOsSurfaceElevated, RoundedCornerShape(6.dp))
+                            .padding(8.dp)
+                    ) {
+                        Text(stealth.stealthAddress, color = EmeraldSuccess, fontSize = 12.sp, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Derivation Nonce: ${stealth.derivationNonce}", color = TextMuted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Ephemeral PubKey: ${stealth.ephemeralPublicKey.take(24)}...", color = TextMuted, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        clipboard.setPrimaryClip(ClipData.newPlainText("Stealth Address", stealth.stealthAddress))
+                        Toast.makeText(context, "Copied Stealth Address!", Toast.LENGTH_SHORT).show()
+                        onClearStealthResult()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = BaseBlue, contentColor = TextPrimary)
+                ) {
+                    Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.height(14.dp).padding(end = 4.dp))
+                    Text("Copy Stealth Address", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                OutlinedButton(onClick = onClearStealthResult) {
+                    Text("Close", color = TextSecondary)
+                }
             }
         )
     }

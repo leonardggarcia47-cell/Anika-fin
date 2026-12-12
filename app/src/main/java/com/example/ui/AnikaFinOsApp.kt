@@ -97,6 +97,9 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
     val collateralAssets by viewModel.collateralAssets.collectAsState()
     val uccFilings by viewModel.uccFilings.collectAsState()
     val agentLogs by viewModel.agentLogs.collectAsState()
+    val vaultShardState by viewModel.vaultShardState.collectAsState()
+    val stealthAddressResult by viewModel.stealthAddressResult.collectAsState()
+    val isDecoyMode by viewModel.isDecoyMode.collectAsState()
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -121,6 +124,8 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             FinOsHeader(
+                isDecoyMode = isDecoyMode,
+                onToggleDecoy = { viewModel.toggleDecoyMode() },
                 onRunAudit = { viewModel.runSystemAudit() }
             )
         },
@@ -149,7 +154,8 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
                     onOpenTokenize = { showTokenizeDialog = true },
                     onOpenFileUcc = { showFileUccDialog = true },
                     onOpenOriginate = { showOriginateDialog = true },
-                    onRunAudit = { viewModel.runSystemAudit() }
+                    onRunAudit = { viewModel.runSystemAudit() },
+                    isDecoyMode = isDecoyMode
                 )
                 FinOsNavSection.BANKING -> BankingTreasuryScreen(
                     entities = entities,
@@ -171,7 +177,13 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
                 )
                 FinOsNavSection.BLOCKCHAIN -> BaseBlockchainScreen(
                     assets = collateralAssets,
-                    onOpenTokenize = { showTokenizeDialog = true }
+                    vaultShardState = vaultShardState,
+                    stealthResult = stealthAddressResult,
+                    onOpenTokenize = { showTokenizeDialog = true },
+                    onExecuteSecretFlip = { label -> viewModel.executeSecretFlip(label) },
+                    onGenerateStealthAddress = { master -> viewModel.generateStealthAddress(master) },
+                    onToggleDecoyMode = { viewModel.toggleDecoyMode() },
+                    onClearStealthResult = { viewModel.clearStealthAddress() }
                 )
                 FinOsNavSection.COLLATERAL_UCC -> IpCollateralUccScreen(
                     assets = collateralAssets,
@@ -248,6 +260,8 @@ fun AnikaFinOsApp(viewModel: FinOsViewModel) {
 
 @Composable
 fun FinOsHeader(
+    isDecoyMode: Boolean,
+    onToggleDecoy: () -> Unit,
     onRunAudit: () -> Unit
 ) {
     Card(
@@ -278,6 +292,16 @@ fun FinOsHeader(
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
+                if (isDecoyMode) {
+                    Box(
+                        modifier = Modifier
+                            .background(com.example.ui.theme.CrimsonAlert.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+                            .padding(horizontal = 6.dp, vertical = 3.dp)
+                    ) {
+                        Text("DECOY MASKED", color = com.example.ui.theme.CrimsonAlert, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(modifier = Modifier.width(6.dp))
+                }
                 Box(
                     modifier = Modifier
                         .background(BaseBlue.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
@@ -285,12 +309,22 @@ fun FinOsHeader(
                 ) {
                     Text("Base 8453", color = BaseBlue, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 }
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                IconButton(
+                    onClick = onToggleDecoy,
+                    modifier = Modifier.testTag("top_bar_decoy_flip_button")
+                ) {
+                    Icon(
+                        Icons.Default.Security,
+                        contentDescription = "Toggle Decoy Mode",
+                        tint = if (isDecoyMode) com.example.ui.theme.CrimsonAlert else FinOsGold
+                    )
+                }
                 IconButton(
                     onClick = onRunAudit,
                     modifier = Modifier.testTag("top_bar_audit_button")
                 ) {
-                    Icon(Icons.Default.Security, contentDescription = "Run META MUSE Audit", tint = EmeraldSuccess)
+                    Icon(androidx.compose.material.icons.Icons.Default.Security, contentDescription = "Run META MUSE Audit", tint = EmeraldSuccess)
                 }
             }
         }

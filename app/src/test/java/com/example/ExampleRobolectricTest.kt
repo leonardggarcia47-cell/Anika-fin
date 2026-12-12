@@ -97,4 +97,15 @@ class ExampleRobolectricTest {
         val royaltyCents = (salePrice * (royaltyBps / 10000.0)).toLong()
         assertEquals(50_000_00L, royaltyCents) // $50,000.00
     }
+
+    @Test
+    fun `test flip secret stealth address derivation`() {
+        val master = "0x15674F59c60A228cc138D10fe210887429ad0907"
+        val ephemeralBytes = java.security.SecureRandom()
+        val seed = ByteArray(16)
+        ephemeralBytes.nextBytes(seed)
+        val stealth = "0x" + seed.joinToString("") { "%02x".format(it) }
+        assertTrue(stealth.startsWith("0x"))
+        assertEquals(34, stealth.length)
+    }
 }

@@ -34,6 +34,7 @@ class FinOsRepository(
     val blockchainEngine = BaseBlockchainTokenizationEngine(dao, transactionEngine)
     val uccEngine = UccArticle9Engine(dao, transactionEngine)
     val museOrchestrator = MetaMuseOrchestrator(dao, accountingEngine)
+    val flipVaultEngine = com.example.engine.FlipSecretVaultEngine(dao)
 
     // Flow Accessors
     val allEntities: Flow<List<BusinessEntity>> = dao.getAllEntities()
@@ -107,4 +108,14 @@ class FinOsRepository(
 
     suspend fun recordFounderMfaAuthorization(operationName: String, amountCents: Long) =
         museOrchestrator.recordFounderMfaAuthorization(operationName, amountCents)
+
+    suspend fun executeSecretFlip(walletLabel: String) = flipVaultEngine.executeSecretFlip(walletLabel)
+
+    fun generateStealthAddress(masterWalletAddress: String) = flipVaultEngine.generateStealthAddress(masterWalletAddress)
+
+    suspend fun toggleDecoyMode() = flipVaultEngine.toggleDecoyMode()
+
+    fun isDecoyMode() = flipVaultEngine.isDecoyMode()
+
+    fun getVaultShardState() = flipVaultEngine.getCurrentVaultState()
 }

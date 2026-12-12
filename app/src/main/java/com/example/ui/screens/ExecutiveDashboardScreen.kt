@@ -77,11 +77,12 @@ fun ExecutiveDashboardScreen(
     onOpenTokenize: () -> Unit,
     onOpenFileUcc: () -> Unit,
     onOpenOriginate: () -> Unit,
-    onRunAudit: () -> Unit
+    onRunAudit: () -> Unit,
+    isDecoyMode: Boolean = false
 ) {
-    val totalCashCents = accounts.sumOf { it.availableBalanceCents }
-    val totalAssetValuationCents = assets.sumOf { it.verifiedValuationCents }
-    val totalFinancingOutstandingCents = facilities.sumOf { it.outstandingCents }
+    val totalCashCents = if (isDecoyMode) 1_250_00L else accounts.sumOf { it.availableBalanceCents }
+    val totalAssetValuationCents = if (isDecoyMode) 5_000_00L else assets.sumOf { it.verifiedValuationCents }
+    val totalFinancingOutstandingCents = if (isDecoyMode) 0L else facilities.sumOf { it.outstandingCents }
 
     LazyColumn(
         modifier = Modifier
