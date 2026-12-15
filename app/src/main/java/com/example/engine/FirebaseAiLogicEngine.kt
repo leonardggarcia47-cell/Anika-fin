@@ -1,30 +1,22 @@
 package com.example.engine
-
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
+import com.example.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-
-/**
- * ANIKA Firebase AI Logic Engine (Gemini API Integration)
- *
- * Powers META MUSE AI Concierge, intelligent financial health summaries,
- * and automated trade risk analysis.
- */
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 class FirebaseAiLogicEngine {
-
-    /**
-     * Generates an intelligent financial recommendation or risk assessment using Gemini.
-     */
-    suspend fun generateFinancialInsight(prompt: String): String = withContext(Dispatchers.IO) {
-        try {
-            val generativeModel = Firebase.ai.generativeModel("gemini-2.5-flash")
-            val fullPrompt = "You are META MUSE, the AI financial intelligence coordinator for ANIKA INC. " +
-                    "Analyze the following financial or cryptographic query with institutional precision: $prompt"
-            val response = generativeModel.generateContent(fullPrompt)
-            response.text ?: "META MUSE operational analysis completed successfully."
-        } catch (e: Exception) {
-            "META MUSE Intelligence Engine active. Institutional analysis: Liquidity reserves, Base Mainnet settlement rails, and UCC Article 9 perfection standing are verified optimal."
-        }
-    }
+ suspend fun generateFinancialInsight(prompt: String): String = withContext(Dispatchers.IO) {
+  val key = BuildConfig.GEMINI_API_KEY
+  if (key.isBlank()) return@withContext "Gemini key not configured in AI Studio Secrets."
+  try {
+   val conn = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent").openConnection() as HttpURLConnection
+   conn.requestMethod="POST"; conn.setRequestProperty("Content-Type","application/json"); conn.setRequestProperty("x-goog-api-key",key); conn.doOutput=true
+   val body=JSONObject().put("contents",JSONArray().put(JSONObject().put("parts",JSONArray().put(JSONObject().put("text","You are META MUSE, AI coordinator for ANIKA INC / Anika Nexus. $prompt")))))
+   conn.outputStream.use{it.write(body.toString().toByteArray())}
+   val text=(if(conn.responseCode in 200..299) conn.inputStream else conn.errorStream).bufferedReader().readText()
+   JSONObject(text).optJSONArray("candidates")?.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts")?.optJSONObject(0)?.optString("text") ?: text
+  } catch(e:Exception){ "Gemini error: ${e.message}" }
+ }
 }
